@@ -1,0 +1,105 @@
+.gitignore
+  s_72a1749a2c94fe::t_2fb7ab92ad2812 1-4
+package-lock.json
+  s_72a1749a2c94fe::t_898a77e8f19bad 1-3744
+package.json
+  s_72a1749a2c94fe::t_1dd0171c6ef9bd 1-19
+public/_redirects
+  s_72a1749a2c94fe::t_05ab54b1a1c619 1-36
+public/img/trees.svg
+  s_72a1749a2c94fe::t_7606fa2bf18b69 1
+src/components/ActivityCard.astro
+  s_72a1749a2c94fe::t_dad682ca11d91e 1-29
+src/components/GroupProgram.astro
+  s_72a1749a2c94fe::t_77aa6a81df6059 1-21
+src/data/site.js
+  s_72a1749a2c94fe::t_c5d612efcc9dcf 1-103
+src/data/verhalen.json
+  s_72a1749a2c94fe::t_6806fa677114ee 1-150
+src/data/wall-of-fame.json
+  s_72a1749a2c94fe::t_047ce4b0b5a2b6 1-173
+src/layouts/Base.astro
+  s_72a1749a2c94fe::t_30ffeb91d014ee 1-116
+src/pages/hazel-games/activiteiten/[slug].astro
+  s_72a1749a2c94fe::t_345664747fe0a3 1-46
+src/pages/hazel-games/activiteiten/index.astro
+  s_72a1749a2c94fe::t_b5578ab2644102 1-22
+src/pages/hazel-games/activiteiten/squizzel.astro
+  s_72a1749a2c94fe::t_81d54bbc69bee3 1-20
+src/pages/hazel-games/bedrijven/bedrijfsbattle.astro
+  s_72a1749a2c94fe::t_eda55562fc21f0 1-22
+src/pages/hazel-games/bedrijven/index.astro
+  s_72a1749a2c94fe::t_f1d758c27db3bb 1-20
+src/pages/hazel-games/contact.astro
+  s_72a1749a2c94fe::t_c2e0a85bdef552 1-30
+src/pages/hazel-games/families.astro
+  s_72a1749a2c94fe::t_00b1a29a25ad16 1-20
+src/pages/hazel-games/over-ons.astro
+  s_72a1749a2c94fe::t_5a2979cf1d424d 1-49
+src/pages/hazel-games/quiznight.astro
+  s_72a1749a2c94fe::t_81020edd6d4194 1-25
+src/pages/hazel-games/scholen/basisscholen.astro
+  s_72a1749a2c94fe::t_5700b17f023bb6 1-33
+src/pages/hazel-games/scholen/index.astro
+  s_72a1749a2c94fe::t_00840ca4865a64 1-25
+src/pages/hazel-games/scholen/klassencompetitie.astro
+  s_72a1749a2c94fe::t_fc63d97c5fcf4f 1-22
+src/pages/hazel-games/scholen/middelbare-scholen.astro
+  s_72a1749a2c94fe::t_073146f2c5c728 1-32
+src/pages/hazel-games/vrienden.astro
+  s_72a1749a2c94fe::t_75ac3126beb382 1-16
+src/pages/spot-de-eekhoorn/dag.astro
+  s_72a1749a2c94fe::t_dca70c073285de 1-76
+src/pages/spot-de-eekhoorn/garantieregeling.astro
+  s_72a1749a2c94fe::t_d979684411ec9b 1-31
+src/pages/spot-de-eekhoorn/index.astro
+  s_72a1749a2c94fe::t_91377c75476c1e 1-47
+src/pages/spot-de-eekhoorn/interesse.astro
+  s_72a1749a2c94fe::t_3ab4c3d33f15a3 1-30
+src/pages/spot-de-eekhoorn/kompas-duurzaam-reizen.astro
+  s_72a1749a2c94fe::t_ab4ccdadcf0dca 1-32
+src/pages/spot-de-eekhoorn/reis-agenda.astro
+  s_72a1749a2c94fe::t_8d2ab7588fc21f 1-33
+src/pages/spot-de-eekhoorn/wall-of-fame.astro
+  s_72a1749a2c94fe::t_5e506ab83b60ba 1-29
+src/pages/spot-de-eekhoorn/weekend.astro
+  s_72a1749a2c94fe::t_afc690e2f4d7c7 1-126
+src/pages/spot-de-eekhoorn/zuid-afrika.astro
+  s_72a1749a2c94fe::t_e53dde0e8e34d1 1-59
+astro.config.mjs
+  s_72a1749a2c94fe::t_aa1f54efe3721a 1-3
+src/components/CtaBand.astro
+  s_72a1749a2c94fe::t_8fd8dce1f8118e 1-9
+src/components/SpotHero.astro
+  s_72a1749a2c94fe::t_cd170adf2ae033 1-17
+src/components/TrustStrip.astro
+  s_72a1749a2c94fe::t_4093385b532e49 1-14
+src/data/aftermovies.js
+  s_72a1749a2c94fe::t_3949c8ba490091 1-11
+src/data/details.js
+  s_72a1749a2c94fe::t_dd27634836f15a 1-163
+src/pages/hazel-games/index.astro
+  s_72a1749a2c94fe::t_7f05c359e7a15a 1-72
+src/pages/index.astro
+  s_72a1749a2c94fe::t_c54f51c92f7fe1 1-38
+src/pages/spot-de-eekhoorn/reisverhaal/[naam].astro
+  s_72a1749a2c94fe::t_28953407e47640 1-29
+src/styles/global.css
+  s_72a1749a2c94fe::t_992ce0ca7b3a24 1-366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "c2015df3b12d06f51c958bd6aef32f51a4df8321",
+  "prompts": {},
+  "sessions": {
+    "s_72a1749a2c94fe": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "c7de20c8-6df9-4888-9e13-31420f04f161",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Sanne <sannevandeven88@gmail.com>"
+    }
+  }
+}
