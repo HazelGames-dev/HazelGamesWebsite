@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import reizen from '../../data/wall-of-fame.json';
+import videos from '../../data/aftermovies.js';
+---
+
+<Base title="Wall of Fame – Spot de Eekhoorn" description="Alle winnaars en afvallers van afgelopen Spot de Eekhoorn reizen." brand="spot" heroTitle="Wall of Fame" heroSub="Ontdek welke teams de eekhoorn al wisten te ontmaskeren!">
+  <h2>Afgelopen reizen</h2>
+  <div class="trips">
+    {
+      reizen.map((r) => {
+        const video = r.aftermovie && videos[r.aftermovie];
+        return (
+          <section class="trip">
+            <h2>{r.datum}</h2>
+            <ul class="plain">
+              {r.regels.map((l) => (l.startsWith('- ') ? <li class="sub">{l.slice(2)}</li> : <li>{l}</li>))}
+            </ul>
+            {video && <p><a class="button" href={video}>Aftermovie</a></p>}
+            {r.verhalen.length > 0 && (
+              <p>Reisverhalen: {r.verhalen.map((v, i) => <><a href={v.href}>{v.naam}</a>{i < r.verhalen.length - 1 ? ', ' : ''}</>)}</p>
+            )}
+            {r.fotos.map((f) => <img src={f} alt={`Groepsfoto ${r.datum}`} loading="lazy" />)}
+          </section>
+        );
+      })
+    }
+  </div>
+</Base>

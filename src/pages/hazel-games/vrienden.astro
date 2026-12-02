@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import { byNaam } from '../../data/site.js';
+const items = ['Kolonisten', 'Token to Travel', 'Pubgames', 'Herres op de Hei', 'Moordspel', 'Roadtrip Speurtocht'].map(byNaam);
+---
+
+<Base title="Vriendengroepen – Hazel Games" description="Even een keer écht iets anders voor je vriendengroep." brand="ardilla">
+  <h1>Vriendengroepen</h1>
+  <p>Het blijft altijd een struggle om een originele activiteit te bedenken... Gelukkig heb je ons gevonden en kan je nu stoppen met zoeken ;)</p>
+  <p><strong>Even een keer écht iets anders, wordt geregeld!</strong></p>
+
+  {items.map((a) => <ActivityCard a={a} />)}
+
+  <p>Fan van Wie is de Mol? Probeer dan onze <a href="/spot-de-eekhoorn/">Spot de Eekhoorn</a> activiteiten!</p>
+</Base>

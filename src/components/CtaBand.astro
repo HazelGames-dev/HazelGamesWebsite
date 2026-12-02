@@ -1,0 +1,9 @@
+---
+const { title = 'Klaar voor een avontuur?', text = 'Vraag vrijblijvend naar de mogelijkheden en ontdek welk spel bij jullie past.', button = 'Neem contact met ons op', href = '/hazel-games/contact/' } = Astro.props;
+---
+
+<section class="cta-band">
+  <h2>{title}</h2>
+  <p>{text}</p>
+  <a class="button" href={href}>{button} →</a>
+</section>

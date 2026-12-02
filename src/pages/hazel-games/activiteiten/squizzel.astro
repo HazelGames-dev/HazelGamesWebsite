@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { squizzel } from '../../../data/details.js';
+---
+
+<Base title="Squizzel – Hazel Games" description="Squizzel: de speelse pubquiz, een alternatief bij slecht weer." brand="ardilla">
+  <p><a href="/hazel-games/activiteiten/">← Alle activiteiten</a></p>
+  <h1>Squizzel</h1>
+  {squizzel.intro.map((t) => <p>{t}</p>)}
+  <ul class="facts">
+    <li><img src="/img/ardillawoods/time-purple.png" alt="Duur" />1,5 uur</li>
+    <li><img src="/img/ardillawoods/location-purple.png" alt="Locatie" />Binnen</li>
+    <li><img src="/img/ardillawoods/people-purple.png" alt="Aantal personen" />max. 25</li>
+  </ul>
+  <h2>Wat is een 'speelse pubquiz'?</h2>
+  {squizzel.uitleg.map((t) => <p>{t}</p>)}
+  <h2>Toch liever een 'normale' activiteit?</h2>
+  {squizzel.liever.map((t) => <p>{t}</p>)}
+  <p><a class="button" href="/hazel-games/contact/">Offerte aanvragen</a></p>
+</Base>

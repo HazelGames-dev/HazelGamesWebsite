@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ActivityCard from '../../../components/ActivityCard.astro';
+import { activiteiten } from '../../../data/site.js';
+---
+
+<Base title="Alle activiteiten – Hazel Games" description="Moordspel, Kolonisten, Token to Travel, Herres op de Hei en Pubgames." brand="ardilla">
+  <h1>Alle activiteiten</h1>
+  <p>Elk team is anders. Wij denken met jullie mee. Onze activiteiten zijn creatief, verrassend en altijd op maat. (Prijzen zijn inclusief btw)</p>
+
+  {activiteiten.map((a) => <ActivityCard a={a} />)}
+
+  <h2>Nog meer spellen</h2>
+  <ul>
+    <li><a href="/hazel-games/activiteiten/small-cities/">Small Cities</a> – een activiteit voor slimmeriken en puzzelaars</li>
+    <li><a href="/hazel-games/activiteiten/betoverd-labyrint/">Betoverd Labyrint</a> – doolhoven bouwen in het bos</li>
+    <li><a href="/hazel-games/activiteiten/squizzel/">Squizzel</a> – de speelse pubquiz bij slecht weer</li>
+    <li><a href="/hazel-games/quiznight/">Quiz night</a> – elke maand in Eindhoven</li>
+  </ul>
+
+  <p>Probeer ook onze <a href="/spot-de-eekhoorn/">Spot de Eekhoorn</a> activiteiten!</p>
+</Base>

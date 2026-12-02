@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import { spellen } from '../../data/site.js';
+const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
+---
+<Base title="Teamspellen – Hazel Games" description="Ontdek onze teamspellen voor bedrijven, families en vrienden." brand="ardilla">
+  <section class="hz-hero wavy">
+    <h1>Samen spelen. Samen beleven.</h1>
+    <p>Ontdek onze teamspellen voor bedrijven, families en vrienden.</p>
+  </section>
+
+  <div class="filters">
+    <button class="pill on" data-f="all">Alle spellen</button>
+    <button class="pill" data-f="10-30">10–30 personen</button>
+    <button class="pill" data-f="30-100">30–100 personen</button>
+  </div>
+
+  <div id="lijst">
+    {spellen.map((s) => s.rain ? (
+      <aside class="rain">
+        <strong>Regen? Geen spelbreker!</strong> Ook bij slecht weer kunnen jullie gewoon spelen!
+        <span>10–30 personen: Pubgames · 30–100 personen: FunBox Battle</span>
+      </aside>
+    ) : (
+      <article class="spel" id={s.id} data-min={s.min} data-max={s.max}>
+        <img src={s.foto} alt={s.naam} loading="lazy" />
+        <div>
+          <h2>{s.naam}</h2>
+          <p>{s.tekst}</p>
+          <p class="meta"><span class="who">{s.min}–{s.max} personen</span> <span class="time">{s.duur}</span></p>
+          <a class="button ghost" href={s.href}>Meer info</a>
+        </div>
+        <div class="scores">
+          {s.score.map((n, i) => (
+            <div>{lbl[i]} <span class="blocks">{[1,2,3,4,5].map((k) => <i class={k <= n ? 'f' : ''}></i>)}</span></div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="forwho">
+    <h2>Voor wie?</h2>
+    <p>
+      <a href="/hazel-games/bedrijven/">Bedrijven</a> · <a href="/hazel-games/scholen/">Scholen</a> ·
+      <a href="/hazel-games/families/">Families</a> · <a href="/hazel-games/vrienden/">Vrienden</a> ·
+      <a href="/hazel-games/quiznight/">Quiznight</a> · <a href="/hazel-games/activiteiten/">Alle activiteiten</a>
+    </p>
+  </section>
+
+  <section class="intro-band">
+    <div>
+      <h2>Welk teamspel past bij jullie?</h2>
+      <p>We denken graag met je mee over de beste keuze voor jullie groep en wensen.</p>
+      <a class="button" href="/hazel-games/contact/">Vraag vrijblijvend advies</a>
+    </div>
+  </section>
+
+  <script is:inline>
+    const btns = document.querySelectorAll('.filters .pill');
+    function apply(f) {
+      btns.forEach((b) => b.classList.toggle('on', b.dataset.f === f));
+      const [lo, hi] = f === 'all' ? [0, 999] : f.split('-').map(Number);
+      document.querySelectorAll('.spel').forEach((el) => {
+        el.hidden = !(+el.dataset.min <= hi && +el.dataset.max >= lo);
+      });
+    }
+    btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f)));
+    const h = location.hash.slice(1);
+    if (h === '10-30' || h === '30-100') apply(h);
+  </script>
+</Base>

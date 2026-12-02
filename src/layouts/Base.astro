@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { contact } from '../data/site.js';
+
+import SpotHero from '../components/SpotHero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const { title, description = '', brand = 'hub', heroTitle = '', heroSub = '', heroPhoto = '', cta = brand !== 'spot' } = Astro.props;
+const isSpot = brand === 'spot';
+
+const menu = [
+  { label: 'Teamspellen', href: '/hazel-games/', items: [
+    ['Alle spellen', '/hazel-games/'],
+    ['10 – 30 personen', '/hazel-games/#10-30'],
+    ['30 – 100 personen', '/hazel-games/#30-100'],
+    ['Bedrijven', '/hazel-games/bedrijven/'],
+    ['Scholen', '/hazel-games/scholen/'],
+    ['Families', '/hazel-games/families/'],
+    ['Vrienden', '/hazel-games/vrienden/'],
+  ]},
+  { label: 'Wie is de eekhoorn?', href: '/spot-de-eekhoorn/', items: [
+    ['Dag', '/spot-de-eekhoorn/dag/'],
+    ['Weekend', '/spot-de-eekhoorn/weekend/'],
+    ['Reisagenda', '/spot-de-eekhoorn/reis-agenda/'],
+    ['Wall of Fame', '/spot-de-eekhoorn/wall-of-fame/'],
+    ['Interesselijst', '/spot-de-eekhoorn/interesse/'],
+    ['Duurzaam reizen', '/spot-de-eekhoorn/kompas-duurzaam-reizen/'],
+  ]},
+  { label: 'Over ons', href: '/hazel-games/over-ons/' },
+  { label: 'Contact', href: '/hazel-games/contact/' },
+];
+const docsHazel = [
+  ['Privacyverklaring', '/docs/privacyverklaring-ardilla-woods.pdf'],
+  ['Algemene voorwaarden', '/docs/algemene-voorwaarden.pdf'],
+];
+const docsSpot = [
+  ['Algemene voorwaarden Spot', '/docs/algemene-voorwaarden-oktober-2024.pdf'],
+  ['Garantieregeling', '/spot-de-eekhoorn/garantieregeling/'],
+  ['Huisregels', '/docs/spot-de-eekhoorn-huisregels.pdf'],
+  ['Privacyverklaring Spot', '/docs/privacyverklaring-spot-de-eekhoorn.pdf'],
+];
+const path = Astro.url.pathname;
+const section = (href) => {
+  if (href === '/hazel-games/') return path.startsWith('/hazel-games/') && !/over-ons|contact/.test(path);
+  return href !== '/' && path.startsWith(href);
+};
+const socials = [
+  ['Instagram', contact.instagram, 'IG'],
+  ['Facebook', contact.facebook, 'f'],
+];
+---
+
+<!doctype html>
+<html lang="nl" data-brand={brand}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body data-brand={brand} class={isSpot ? 'spot' : 'hazel'}>
+    <header class="site-header">
+      <a class="brand" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
+      <nav>
+        {menu.map((m) => (
+          <div class="nav-item">
+            <a href={m.href} aria-current={section(m.href) ? 'page' : undefined}>{m.label}{m.items && <span class="chev"> ▾</span>}</a>
+            {m.items && <div class="dropdown">{m.items.map(([l, h]) => <a href={h}>{l}</a>)}</div>}
+          </div>
+        ))}
+      </nav>
+    </header>
+    {isSpot && heroTitle && <SpotHero title={heroTitle} sub={heroSub} photo={heroPhoto} />}
+    <main class={isSpot ? 'spot-main' : ''}><slot /></main>
+    {isSpot && <TrustStrip />}
+    {cta && <CtaBand />}
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <a class="footer-logo" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
+        <div>
+          <h3>Wie is de Eekhoorn</h3>
+          <a href="/spot-de-eekhoorn/dag/">Dag</a>
+          <a href="/spot-de-eekhoorn/weekend/">Weekend</a>
+          <a href="/spot-de-eekhoorn/reis-agenda/">Reisagenda</a>
+          <a href="/spot-de-eekhoorn/wall-of-fame/">Wall of Fame</a>
+        </div>
+        <div>
+          <h3>Teamspellen</h3>
+          <a href="/hazel-games/">Alle spellen</a>
+          <a href="/hazel-games/#10-30">10 – 30 personen</a>
+          <a href="/hazel-games/#30-100">30 – 100 personen</a>
+          <a href="/hazel-games/bedrijven/">Bedrijven</a>
+          <a href="/hazel-games/scholen/">Scholen</a>
+          <a href="/hazel-games/families/">Families</a>
+          <a href="/hazel-games/vrienden/">Vrienden</a>
+        </div>
+        <div>
+          <h3><a href="/hazel-games/over-ons/">Over ons</a></h3>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href={`tel:${contact.phone}`}>{contact.phoneLabel}</a>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          <p class="socials">{socials.map(([n, h, s]) => <a href={h} aria-label={n} class="social">{s}</a>)}</p>
+        </div>
+      </div>
+      <ul class="docs">{[...docsHazel, ...docsSpot].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      <p class="copy">© {new Date().getFullYear()} Hazel Games. Alle rechten voorbehouden.</p>
+    </footer>
+  </body>
+</html>

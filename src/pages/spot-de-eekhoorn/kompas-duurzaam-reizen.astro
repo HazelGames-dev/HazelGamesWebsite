@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+const p = '/img/spotdeeekhoorn/';
+const secties = [
+  ['Vervoer', 'auto-spellen-1.png', 'Vliegen daar doen we niet aan. Toch voegt het wel écht wat toe om Nederland en België te ontvluchten. Om dat een beetje goed te maken heb ik ervoor gekozen om de CO2-uitstoot van de autoritten te compenseren via Trees for All.'],
+  ['Verblijf', '20220320-162855.jpg', 'We zullen vertoeven in kleine accommodaties van lokale eigenaars. Kleinere accommodaties hebben vaak een lagere footprint dan grote hotels. Bovendien kunnen we zo de lokale economie een beetje ondersteunen en de lokale cultuur een beetje leren kennen.'],
+  ['Spellen', 'puzzelen-1.png', 'De spellen zullen met respect voor natuur en cultuur worden opgezet én opgeruimd. Ik heb er een hobby van gemaakt om spelmaterialen uit afval te fabriceren en afval laten we niet slingeren ;)'],
+  ['Eten & drinken', 'finale-diner.jpg', 'We koken niet apart voor vegetariërs. In plaats daarvan eten we allemaal lekker vega!'],
+  ['Huisregels', 'kanovaren-1.png', 'Maar niet alleen ik ga mijn best doen… Jullie moeten ook aan de bak! Zoals ook opgenomen in de huisregels scheiden we het afval, gebruiken we zo min mogelijk plastic en hebben we respect voor natuur en cultuur.'],
+];
+---
+
+<Base title="Kompas Duurzaam Reizen – Spot de Eekhoorn" brand="spot" heroTitle="Kompas Duurzaam Reizen" heroSub="Hoe wij verantwoord reizen.">
+
+  <p>
+    Natuurlijk doe ik mijn best om de reizen zo duurzaam mogelijk op te zetten. Ik ben geen expert op dit gebied,
+    dus ik sta zeker open voor tips! Op deze pagina staan wat dingen waar ik zelf al over nagedacht heb dankzij het
+    Kompas Duurzaam Reizen van de VvKR.
+  </p>
+  {
+    secties.map(([t, f, tekst]) => (
+      <section class="split">
+        <div>
+          <h2>{t}</h2>
+          <p>{tekst}</p>
+        </div>
+        <img src={p + f} alt={t} loading="lazy" />
+      </section>
+    ))
+  }
+  <p><a href="/docs/spot-de-eekhoorn-huisregels.pdf">Bekijk de huisregels (pdf)</a></p>
+</Base>

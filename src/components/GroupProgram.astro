@@ -1,0 +1,21 @@
+---
+const { naam, intro, paragrafen = [], duur, prijs, ruimte, slotKop = 'Andere ideeën?', slotTekst } = Astro.props;
+const icon = '/img/ardillawoods/';
+---
+
+<h1>{naam}</h1>
+{intro.map((t) => <p>{t}</p>)}
+<div class="activity">
+  <div>
+    {paragrafen.map((t) => <p>{t}</p>)}
+    <ul class="facts">
+      <li><img src={icon + 'time-purple.png'} alt="Duur" />{duur}</li>
+      <li><img src={icon + 'money-orange.png'} alt="Prijs" />{prijs}</li>
+      <li><img src={icon + 'location-purple.png'} alt="Ruimte" />{ruimte}</li>
+    </ul>
+    <a class="button" href="/hazel-games/contact/">Offerte aanvragen</a>
+  </div>
+  <div class="activity-media"><slot /></div>
+</div>
+<h2>{slotKop}</h2>
+<p>{slotTekst ?? 'Natuurlijk zijn wij flexibel! We denken graag mee met jullie wensen en mogelijkheden. Bel ons gerust via 06 42 866 430.'}</p>

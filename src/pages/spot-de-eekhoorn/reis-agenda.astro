@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+const reizen = [
+  { datum: '27 april t/m 2 mei 2027', regels: ['Een reis met onbekenden', 'Frankrijk', '8-12 kandidaten'] },
+  { datum: '24 - 29 juli 2027', regels: ['Exclusief Hajraa leden!', 'Frankrijk', '9-12 kandidaten'] },
+  {
+    datum: '12 t/m 23 augustus 2027',
+    regels: ['Spot de Eekhoorn x Budget Safari', 'Zuid-Afrika !', '8-12 kandidaten'],
+    link: '/spot-de-eekhoorn/zuid-afrika/',
+  },
+];
+---
+
+<Base title="Reisagenda – Spot de Eekhoorn" description="De komende Spot de Eekhoorn reizen." brand="spot" heroTitle="Reisagenda" heroSub="Ga op avontuur met onbekenden. Wie weet de eekhoorn te ontmaskeren?">
+  <h2>Komende reizen</h2>
+  <div class="cards">
+    {
+      reizen.map((r) => (
+        <div class="card">
+          <h3>{r.datum}</h3>
+          <ul class="plain">{r.regels.map((x) => <li>{x}</li>)}</ul>
+          {r.link && <a class="button" href={r.link}>Meer informatie</a>}
+        </div>
+      ))
+    }
+  </div>
+  <p>
+    Lijkt het jou leuk om een keertje mee te doen, maar komen deze reizen niet goed uit? Vul dan geheel vrijblijvend
+    het interesse formulier in! Dan nemen we contact met je op bij het plannen van de volgende reis.
+  </p>
+  <p><a class="button" href="/spot-de-eekhoorn/interesse/">Interesse lijst</a></p>
+  <img class="wide" src="/img/spotdeeekhoorn/caa5af1b-6349-4970-829f-84b24252d058.jpg" alt="Spot de Eekhoorn" loading="lazy" />
+</Base>

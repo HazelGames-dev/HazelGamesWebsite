@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+const p = '/img/spotdeeekhoorn/';
+const reacties = [
+  ['Het spel voelde veel echter en serieuzer dan ik had verwacht. De reis was vlekkeloos georganiseerd, echt heel indrukwekkend.', 'Casper'],
+  ['Briljant! Zowel het spel, de accomodaties en de organisatie waren ver boven verwachting. Eén van mijn beste vakanties ooit.', 'Jaap'],
+  ['Een reis die alle verwachtingen overtrof. Het zat heel goed in elkaar, ook het afvallersspel. Super tof dat alles al geregeld en gepland was.', 'Anoniem'],
+];
+---
+
+<Base title="Spot de Eekhoorn – Spelreizen" description="Spellen gebaseerd op het tv-programma Wie is de Mol?" brand="spot" heroTitle="Wie is de eekhoorn?" heroSub="Spellen gebaseerd op het tv-programma Wie is de Mol?">
+  <div class="sp-cards">
+    <a class="sp-card" href="/spot-de-eekhoorn/dag/">
+      <img src={p + '20240805-213403.jpg'} alt="Dag" loading="lazy" />
+      <h2>Dag</h2>
+      <p>Een complete spelervaring in één dag. Ideaal voor vriendengroepen, families of collega's die houden van avontuur en teamwork.</p>
+      <span class="button">Meer info</span>
+    </a>
+    <a class="sp-card" href="/spot-de-eekhoorn/weekend/">
+      <img src={p + 'finale-diner.jpg'} alt="Weekend" loading="lazy" />
+      <h2>Weekend</h2>
+      <p>Ga nog een stap verder met een meerdaagse spelervaring vol verrassing, nieuwe opdrachten en natuurlijk… meer tijd om te speuren!</p>
+      <span class="button">Meer info</span>
+    </a>
+  </div>
+
+  <a class="sp-link" href="/spot-de-eekhoorn/reis-agenda/"><strong>Reisagenda</strong> – Bekijk de geplande spellen en vind een datum die past.</a>
+  <a class="sp-link fame" href="/spot-de-eekhoorn/wall-of-fame/"><strong>Wall of Fame</strong> – Ontdek welke teams de eekhoorn al wisten te ontmaskeren!</a>
+
+  <h2>Wat deelnemers zeggen</h2>
+  <div class="sp-quotes">
+    {reacties.map(([t, w]) => <blockquote><p>★★★★★</p><p>“{t}”</p><footer>– {w}</footer></blockquote>)}
+  </div>
+
+  <h2>Reisverhalen</h2>
+  <div class="sp-stories">
+    <a class="sp-story" href="/spot-de-eekhoorn/reisverhaal/nuria/"><img src={p + '20240809-123742.jpg'} alt="" loading="lazy" /><h3>Nuria</h3><p>Lees haar reisverhaal</p></a>
+    <a class="sp-story" href="/spot-de-eekhoorn/reisverhaal/joppe/"><img src={p + 'whatsapp-image-2026-08-21-at-10.10.56.jpg'} alt="" loading="lazy" /><h3>Joppe</h3><p>Lees zijn reisverhaal</p></a>
+  </div>
+
+  <h2 id="vvkr">Aangesloten bij VvKR</h2>
+  <p>
+    Spot de Eekhoorn is aangesloten bij de Vereniging van Kleinschalige Reisorganisaties
+    (<a href="http://www.vvkr.nl">VvKR</a>). Via VvKR bundelen we onze krachten en delen we onze expertise om tot een zo groot mogelijke zekerheid en tevredenheid te komen.
+  </p>
+  <p>Vragen? Mail naar <a href="mailto:info@hazelgames.nl">info@hazelgames.nl</a>.</p>
+</Base>

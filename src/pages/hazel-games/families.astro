@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import { byNaam } from '../../data/site.js';
+const items = ['Herres op de Hei', 'Kolonisten', 'Token to Travel', 'Pubgames', 'Roadtrip Speurtocht'].map(byNaam);
+---
+
+<Base title="Familiedagen – Hazel Games" description="Actief bezig met jong en oud door elkaar." brand="ardilla">
+  <h1>Familiedagen</h1>
+  <p>Lekker actief bezig zijn met jong en oud door elkaar, dat is toch prachtig?</p>
+  <p>
+    Bij onze activiteiten werk je altijd samen in teams. Of je nu de snelste of de slimste bent, de fotograaf of de
+    cheerleader; iedereen kan iets bijdragen aan het team, zelfs opa en oma!
+  </p>
+  <p><strong>Kinderen onder de 10 mogen gratis meedoen.</strong></p>
+
+  {items.map((a) => <ActivityCard a={a} />)}
+
+  <p>Fan van Wie is de Mol? Probeer dan onze <a href="/spot-de-eekhoorn/">Spot de Eekhoorn</a> activiteiten!</p>
+</Base>

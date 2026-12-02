@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import verhalen from '../../../data/verhalen.json';
+
+export function getStaticPaths() {
+  return [
+    { params: { naam: 'joppe' }, props: { titel: 'Reisverhaal van Joppe' } },
+    { params: { naam: 'nuria' }, props: { titel: 'Reisverhaal van Nuria' } },
+  ];
+}
+const { naam } = Astro.params;
+const { titel } = Astro.props;
+const blocks = verhalen[naam];
+---
+
+<Base title={`${titel} – Spot de Eekhoorn`} brand="spot">
+  <p><a href="/spot-de-eekhoorn/wall-of-fame/">← Wall of Fame</a></p>
+  <h1>{titel}</h1>
+  <article class="story">
+    {
+      blocks.map((b) =>
+        b.t === 'img' ? <img src={b.v} alt="" loading="lazy" /> :
+        b.t === 'quote' ? <h2>{b.v}</h2> :
+        b.t === 'h' ? <h2>{b.v}</h2> :
+        <p>{b.v}</p>
+      )
+    }
+  </article>
+</Base>

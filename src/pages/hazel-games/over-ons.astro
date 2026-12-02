@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+const p = '/img/ardillawoods/';
+const team = [
+  ['Debbie', 'Oprichter & spelmaker', 'ik-1.png'],
+  ['Sanne', 'Rechterhand op kantoor, werkt iedere week een dag mee', 'sanne.png'],
+  ['Joppe', 'Reisleider', 'joppe.png'],
+  ['Simone', 'Reisleider', ''],
+];
+const tijd = [
+  ['2021', 'Oprichting Ardilla Woods', 'Start van de teamspellen.'],
+  ['2023', 'Oprichting Spot de Eekhoorn', 'Spelreizen gebaseerd op Wie is de Mol?'],
+  ['2026', 'Van Ardilla Woods naar Hazel Games', 'Een nieuwe, passende naam!'],
+];
+---
+
+<Base title="Over ons – Hazel Games" description="Het verhaal achter Hazel Games." brand="ardilla" cta={false}>
+  <section class="hz-hero wavy">
+    <h1>Over ons</h1>
+    <p>Het verhaal achter Hazel Games.</p>
+  </section>
+
+  <h2>Een passie voor spelletjes die een beetje uit de hand liep…</h2>
+  <p>In 2021 richtte Debbie het bedrijf op dat inmiddels Hazel Games heet. Want waarom zouden we alleen spelletjes spelen als we ze ook zelf kunnen bedenken en maken?</p>
+
+  <ol class="timeline">
+    {tijd.map(([j, t, s]) => <li><strong>{j}</strong> {t}<br /><span>{s}</span></li>)}
+  </ol>
+
+  <h2>Samen maken we de leukste spellen</h2>
+  <p>Hazel Games is vooral Debbie's avontuur, ondersteund door vrienden en familie.</p>
+  <div class="mates">
+    {team.map(([n, r, f]) => (
+      <div class="mate">
+        {f ? <img src={p + f} alt={n} loading="lazy" /> : <div class="ph">{n[0]}</div>}
+        <h3>{n}</h3><p>{r}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="photo-row">
+    {['img-20220415-wa0212.jpg', 'dsc-0395.jpg', 'dsc-0461.jpg'].map((f) => <figure><img src={p + f} alt="" loading="lazy" /></figure>)}
+  </div>
+
+  <section class="purple-band">
+    <h2>Verbinding door te spelen</h2>
+    <p>We houden van avontuur, gezelligheid, een gezonde dosis competitie en vooral heel veel plezier. Het allerleukste? Andere mensen zien genieten van de spellen die wij met zoveel plezier bedenken.</p>
+  </section>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ActivityCard from '../../../components/ActivityCard.astro';
+import { byNaam } from '../../../data/site.js';
+const items = ['Moordspel', 'Token to Travel', 'Pubgames', 'Herres op de Hei'].map(byNaam);
+---
+
+<Base title="Teamuitjes voor bedrijven – Hazel Games" description="Creatieve, verrassende teamuitjes op maat." brand="ardilla">
+  <h1>Teamuitje</h1>
+  <p>
+    Al onze activiteiten worden in teams gespeeld. Plezier staat centraal, maar teambuilding is onvermijdelijk ;)
+    Onze activiteiten zijn creatief, verrassend en altijd op maat. Elk team is anders. Wij denken met jullie mee.
+    (Prijzen zijn inclusief btw)
+  </p>
+
+  {items.map((a) => <ActivityCard a={a} />)}
+
+  <p>Meer keuze? Bekijk <a href="/hazel-games/activiteiten/">alle activiteiten</a>.</p>
+  <p class="note">Met een grote groep (vanaf 50 personen)? Kijk dan naar de <a href="/hazel-games/bedrijven/bedrijfsbattle/">Bedrijfsbattle</a>.</p>
+</Base>

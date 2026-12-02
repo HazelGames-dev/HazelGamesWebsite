@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+const p = '/img/spotdeeekhoorn/';
+const schema = [
+  ['Vrijdag', '20:00u-22:00u', 'Spelblok 1'],
+  ['Zaterdag', '10:00u-12:00u', 'Spelblok 2'],
+  ['Zaterdag', '14:00u-16:00u', 'Spelblok 3'],
+  ['Zaterdag', '19:00u-21:00u', 'Spelblok 4'],
+  ['Zondag', '10:00u-12:00u', 'Spelblok 5'],
+  ['Zondag', '14:00u-16:00u', 'Spelblok 6'],
+];
+---
+
+<Base title="Weekend – Spot de Eekhoorn" description="Een compleet verzorgd Wie is de Mol?-weekend voor jouw groep." brand="spot" heroTitle="Weekend" heroSub="Een meerdaagse spelervaring vol verrassing.">
+
+  <section class="split">
+    <p>
+      Nodig je eigen groep uit en beleef samen een compleet verzorgde 'Wie is de Mol?'-ervaring. Of je nu met
+      vrienden, familie of collega's wilt spelen: iedereen kan meedoen!
+    </p>
+    <img src={p + 'img-20240806-wa0037.jpg'} alt="Spot de Eekhoorn weekend" />
+  </section>
+
+  <h2>Hoe werkt het?</h2>
+  <div class="split">
+    <div>
+      <h3>Jullie</h3>
+      <p>Alles rondom het spel laten we graag aan jullie over. Denk dan aan de locatie/accommodatie, het eten en drinken en het vervoer.</p>
+      <h3>Wij</h3>
+      <p>Wat wij voor jullie regelen, is:</p>
+      <ul>
+        <li>Mollicitaties en voorbereiding eekhoorn(s)</li>
+        <li>Molboekje voor alle deelnemers</li>
+        <li>Divers en origineel spelprogramma op maat</li>
+        <li>Pot en potgeld</li>
+        <li>Zenuwslopende tests en executies</li>
+        <li>Troeven (jokers, vrijstellingen, ...)</li>
+        <li>Serieuze groepsfoto's (en ander beeldmateriaal)</li>
+        <li>Finale met ontknoping</li>
+        <li>Begeleiding gedurende het hele weekend</li>
+        <li>Prijsje voor de winnaar(s)</li>
+      </ul>
+    </div>
+    <img src={p + 'img20261019101706.jpg'} alt="Weekend" loading="lazy" />
+  </div>
+
+  <h2>Hoe ziet het weekend eruit?</h2>
+  <table class="schema">
+    <thead><tr><th>Dag</th><th>Tijd</th><th>Activiteit</th></tr></thead>
+    <tbody>{schema.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+  </table>
+  <p>Het weekend bestaat uit 6 spelblokken. In die blokken doen we alles wat met het spel te maken heeft, zoals:</p>
+  <ul>
+    <li>Opdrachten</li>
+    <li>Test en executie</li>
+    <li>Afvallersspellen</li>
+    <li>Finale</li>
+  </ul>
+  <p>
+    De exacte invulling is altijd op maat en blijft geheim. Hoe dan ook kan je rekenen op een divers programma met
+    onder andere portofoons, puzzels en mindgames. Speciale wensen? Daar houden wij graag rekening mee.
+  </p>
+
+  <div class="split">
+    <div>
+      <h2>Afvallersspel</h2>
+      <p>
+        Tijdens het weekend vallen er ook kandidaten af. Hoeveel kandidaten dat zijn en hoe vaak dat gebeurt? Dat is
+        afhankelijk van het aantal kandidaten en blijft geheim.
+      </p>
+      <p>Maar niet getreurd! Ook voor de afvallers blijft het een leuk weekend. Voor hen geldt:</p>
+      <ul>
+        <li>alleen met andere afvallers over het spel praten</li>
+        <li>niet meer meedoen met de kandidaten spellen</li>
+        <li>wel meedoen met de afvallersspellen</li>
+      </ul>
+      <p>
+        Wij zetten het zo in elkaar dat de kandidaten spellen en de afvallersspellen in elkaar verwoven zijn. Zo
+        blijven de afvallers betrokken bij het hoofdspel én spelen ze hun eigen spellen.
+      </p>
+      <p>
+        Voor elk afvallersspel krijgen de afvallers een individuele score van 1 tot 10. De afvaller die uiteindelijk
+        het hoogste gemiddelde heeft, wordt de afvallerswinnaar en krijgt een prijsje van ons.
+      </p>
+    </div>
+    <img src={p + '20230810-104445.jpg'} alt="Afvallersspel" loading="lazy" />
+  </div>
+
+  <div class="split">
+    <div>
+      <h2>Test en executie</h2>
+      <p>
+        Tijdens het weekend zal er dus af en toe een test en executie plaatsvinden. Iedereen maakt om de beurt de
+        test op een laptop van ons, met een echt Wie is de Mol?-testprogramma.
+      </p>
+      <p>
+        En ook de executie is net als op tv. We zetten jullie in een executie-opstelling neer en 1 voor 1 krijgen
+        jullie je scherm te zien.
+      </p>
+    </div>
+    <img src={p + '20250807-130431.jpg'} alt="Test en executie" loading="lazy" />
+  </div>
+
+  <h2>Hoe win je het spel?</h2>
+  <p>
+    De kandidaat die de laatste test het beste maakt, wint het spel. Het prijsje voor de winnaar is afhankelijk van
+    hoeveel geld de groep met de opdrachten heeft verdiend. Wij gebruiken daarvoor de Eikelindex.
+  </p>
+  <p>
+    Nu is het zo dat de eekhoorn ook kan winnen. Bij een lage score op de Eikelindex én weinig verdenkingen wint er
+    geen kandidaat, maar de eekhoorn.
+  </p>
+  <p>
+    Het is ook mogelijk dat we met meerdere eekhoorns spelen. In dat geval spelen zij samen om de pot laag te
+    houden, maar ook tegen elkaar om het minst verdacht te zijn. Er wint dan altijd 1 kandidaat en misschien ook 1
+    eekhoorn.
+  </p>
+  <img class="wide" src={p + 'img-20240810-wa0014.jpg'} alt="Finale" loading="lazy" />
+
+  <h2>Praktische informatie</h2>
+  <dl class="info">
+    <dt>Aantal personen</dt><dd>10 tot 15 (andere groepsgroottes in overleg)</dd>
+    <dt>Prijs</dt><dd>€250 pp excl. reis- en/of verblijfkosten spelleiding</dd>
+  </dl>
+  <p><a class="button" href="/spot-de-eekhoorn/interesse/">Interesse? Laat het ons weten</a></p>
+</Base>

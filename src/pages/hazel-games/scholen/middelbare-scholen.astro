@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ActivityCard from '../../../components/ActivityCard.astro';
+import { byNaam } from '../../../data/site.js';
+
+const kolonisten = {
+  ...byNaam('Kolonisten'),
+  tekst:
+    'Kolonisten is gebaseerd op het bordspel Catan. De activiteit is opgebouwd uit verschillende toegankelijke spelletjes waarin je Catan leert kennen. We eindigen met een sportief eindspel waarin alle elementen samenkomen - het échte Kolonisten. Dan ga je met je team op veroveringstocht om grondstoffen te stelen bij de andere teams, om vervolgens dorpen en steden mee te bouwen.',
+};
+const items = [
+  kolonisten,
+  byNaam('Token to Travel'),
+  byNaam('Pubgames'),
+  byNaam('Herres op de Hei'),
+  { ...byNaam('Moordspel'), duur: '2 uur' },
+].map((a) => ({ ...a, prijs: '€15 pp' }));
+---
+
+<Base title="Middelbare & hoge scholen – Hazel Games" description="Kennismakingsactiviteiten voor middelbare scholen en hogescholen." brand="ardilla">
+  <h1>Middelbare &amp; hoge scholen</h1>
+  <p>Ik geloof dat goede kennismaking cruciaal is voor een fijn schooljaar.</p>
+  <p>
+    Met de spellen zetten we iedereen 'aan' en breken we het ijs op een leuke en ontspannen manier. Hoe fanatieker,
+    hoe beter! Soms vergeet je dan even dat je eigenlijk verlegen bent... ;)
+  </p>
+  <p><strong>Alle activiteiten kosten €15 per leerling, incl. btw.</strong></p>
+
+  {items.map((a) => <ActivityCard a={a} />)}
+
+  <p>Met meerdere klassen tegelijk? Kijk dan naar de <a href="/hazel-games/scholen/klassencompetitie/">klassencompetitie</a>.</p>
+</Base>

@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { details } from '../../../data/details.js';
+
+export function getStaticPaths() {
+  return details.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props;
+---
+
+<Base title={`${d.naam} – Hazel Games`} description={d.intro[0]} brand="ardilla">
+  <p><a href="/hazel-games/activiteiten/">← Alle activiteiten</a></p>
+  <h1>{d.naam}</h1>
+  <section class="split">
+    <div>{d.intro.map((t) => <p>{t}</p>)}</div>
+    <img src={d.foto1} alt={d.naam} />
+  </section>
+
+  <h2>Teamwork</h2>
+  {d.teamwork.map((t) => <p>{t}</p>)}
+
+  <h2>Spelverloop</h2>
+  {d.stappen && <ol>{d.stappen.map((s) => <li>{s}</li>)}</ol>}
+  {
+    d.spelletjes && (
+      <>
+        <p>{d.spelletjesIntro}</p>
+        <ul>{d.spelletjes.map((s) => <li>{s}</li>)}</ul>
+      </>
+    )
+  }
+  {d.stapNoot && <p class="note">{d.stapNoot}</p>}
+
+  <section class="split">
+    <div>
+      <h2>Locatie</h2>
+      <p>{d.locatie}</p>
+      <h2>Praktische informatie</h2>
+      <p>{d.praktisch}</p>
+    </div>
+    <img src={d.foto2} alt={d.naam} loading="lazy" />
+  </section>
+
+  <h2>Let the games begin!</h2>
+  <p><a class="button" href="/hazel-games/contact/">Offerte aanvragen</a></p>
+</Base>

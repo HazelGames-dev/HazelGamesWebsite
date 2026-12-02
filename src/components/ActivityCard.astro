@@ -1,0 +1,29 @@
+---
+import { details } from '../data/details.js';
+const { a } = Astro.props;
+const icon = '/img/ardillawoods/';
+const v = (x) => (x === '?' ? 'In overleg' : x);
+const heeftDetail = a.slug && details.some((d) => d.slug === a.slug);
+---
+
+<article class="activity" id={a.naam.toLowerCase().replace(/\s+/g, '-')}>
+  <div>
+    {a.label && <p class="label">{a.label}</p>}
+    <h2>{a.naam}</h2>
+    <p>{a.tekst}</p>
+    {a.noot && <p class="note">{a.noot}</p>}
+    <ul class="facts">
+      <li><img src={icon + 'time-purple.png'} alt="Duur" />{v(a.duur)}</li>
+      <li><img src={icon + 'money-orange.png'} alt="Prijs" />{a.prijs}</li>
+      <li><img src={icon + 'location-purple.png'} alt="Ruimte" />{v(a.ruimte)}</li>
+    </ul>
+    <p class="actions">
+      <a class="button" href="/hazel-games/contact/">Offerte aanvragen</a>
+      {heeftDetail && <a class="button ghost" href={`/hazel-games/activiteiten/${a.slug}/`}>Meer info</a>}
+    </p>
+  </div>
+  <div class="activity-media">
+    <img class="stars" src={a.sterren} alt="" loading="lazy" />
+    <img src={a.foto} alt={a.naam} loading="lazy" />
+  </div>
+</article>
