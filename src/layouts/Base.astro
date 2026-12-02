@@ -10,16 +10,8 @@ const { title, description = '', brand = 'hub', heroTitle = '', heroSub = '', he
 const isSpot = brand === 'spot';
 
 const menu = [
-  { label: 'Teamspellen', href: '/hazel-games/', items: [
-    ['Alle spellen', '/hazel-games/'],
-    ['10 – 30 personen', '/hazel-games/#10-30'],
-    ['30 – 100 personen', '/hazel-games/#30-100'],
-    ['Bedrijven', '/hazel-games/bedrijven/'],
-    ['Scholen', '/hazel-games/scholen/'],
-    ['Families', '/hazel-games/families/'],
-    ['Vrienden', '/hazel-games/vrienden/'],
-  ]},
-  { label: 'Wie is de eekhoorn?', href: '/spot-de-eekhoorn/', items: [
+  { label: 'Teamspellen', href: '/hazel-games/' },
+  { label: 'Spot de Eekhoorn', href: '/spot-de-eekhoorn/', items: [
     ['Dag', '/spot-de-eekhoorn/dag/'],
     ['Weekend', '/spot-de-eekhoorn/weekend/'],
     ['Reisagenda', '/spot-de-eekhoorn/reis-agenda/'],
@@ -83,21 +75,14 @@ const socials = [
       <div class="footer-grid">
         <a class="footer-logo" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
         <div>
-          <h3>Wie is de Eekhoorn</h3>
+          <h3>Spot de Eekhoorn</h3>
           <a href="/spot-de-eekhoorn/dag/">Dag</a>
           <a href="/spot-de-eekhoorn/weekend/">Weekend</a>
           <a href="/spot-de-eekhoorn/reis-agenda/">Reisagenda</a>
           <a href="/spot-de-eekhoorn/wall-of-fame/">Wall of Fame</a>
         </div>
         <div>
-          <h3>Teamspellen</h3>
-          <a href="/hazel-games/">Alle spellen</a>
-          <a href="/hazel-games/#10-30">10 – 30 personen</a>
-          <a href="/hazel-games/#30-100">30 – 100 personen</a>
-          <a href="/hazel-games/bedrijven/">Bedrijven</a>
-          <a href="/hazel-games/scholen/">Scholen</a>
-          <a href="/hazel-games/families/">Families</a>
-          <a href="/hazel-games/vrienden/">Vrienden</a>
+          <h3><a href="/hazel-games/">Teamspellen</a></h3>
         </div>
         <div>
           <h3><a href="/hazel-games/over-ons/">Over ons</a></h3>
