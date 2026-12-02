@@ -1,0 +1,23 @@
+src/pages/spot-de-eekhoorn/index.astro
+  s_1bdfc54c794a29::t_ebe767180075eb 11
+src/pages/index.astro
+  s_1bdfc54c794a29::t_b5bbf359ceed36 16-17
+src/layouts/Base.astro
+  s_1bdfc54c794a29::t_6895cc52cfc7be 13-14,78,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "0217eb837f9780bce47b89ec52042e43370b4ceb",
+  "prompts": {},
+  "sessions": {
+    "s_1bdfc54c794a29": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "e09b6c50-747b-4d14-9b7c-2b5d5c0e4260",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Sanne <sannevandeven88@gmail.com>"
+    }
+  }
+}
