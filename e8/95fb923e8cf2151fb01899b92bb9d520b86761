@@ -1,0 +1,19 @@
+vercel.json
+  s_13f30074b6fb23::t_4a6bb4709a387f 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "e895fb923e8cf2151fb01899b92bb9d520b86761",
+  "prompts": {},
+  "sessions": {
+    "s_13f30074b6fb23": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "d39f5757-99fc-4f14-a526-e7d3313f69dc",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Sanne <sannevandeven88@gmail.com>"
+    }
+  }
+}
