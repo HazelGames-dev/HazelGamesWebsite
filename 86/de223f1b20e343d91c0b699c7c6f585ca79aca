@@ -1,0 +1,19 @@
+src/pages/hazel-games/over-ons.astro
+  s_2705f92ed5a5cb::t_01a9c211e63eef 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "86de223f1b20e343d91c0b699c7c6f585ca79aca",
+  "prompts": {},
+  "sessions": {
+    "s_2705f92ed5a5cb": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "e6add1e2-ba23-401a-add9-ae88fdd8a771",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Sanne <sannevandeven88@gmail.com>"
+    }
+  }
+}
