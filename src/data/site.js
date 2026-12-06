@@ -6,7 +6,7 @@ export const contact = {
   instagramHandle: '@ardilla.woods',
   facebook: 'https://facebook.com/profile.php?id=61557836160105',
   // Maak een gratis formulier op https://formspree.io en plak hier jouw ID
-  formAction: 'https://formspree.io/f/YOUR_FORM_ID',
+  formAction: 'https://formspree.io/f/xrpkgoqr',
 };
 
 const img = '/img/ardillawoods/';
