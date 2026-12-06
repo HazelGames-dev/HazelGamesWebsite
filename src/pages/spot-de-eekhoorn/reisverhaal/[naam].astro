@@ -11,19 +11,75 @@ export function getStaticPaths() {
 const { naam } = Astro.params;
 const { titel } = Astro.props;
 const blocks = verhalen[naam];
+const person = naam === 'joppe'
+  ? {
+      quote: 'Ik was super fanatiek',
+      role: 'Kandidaat Editie 1 - Reisleider Edities 5 en 7',
+      author: 'Geschreven door Jaleesa van der Velden',
+      hero: '/img/spotdeeekhoorn/whatsapp-image-2026-08-21-at-10.10.56.jpg',
+      images: [
+        '/img/spotdeeekhoorn/20230810-104418.jpg',
+        '/img/spotdeeekhoorn/whatsapp-image-2026-08-21-at-10.13.30-3.jpg',
+        '/img/spotdeeekhoorn/test.png',
+        '/img/spotdeeekhoorn/puzzelen.png',
+      ],
+      cards: [
+        { title: 'Van kandidaat naar reisleider', text: 'Joppe begeleidde al eerder reizen en mocht nu ook de speluitleg geven. Hij zet zich nog altijd volledig in de ideeën van Debbie, maar staat zelf net zo graag in het spelcentrum.' },
+        { title: 'Het avontuur begint onderweg', text: 'De kandidaten weten niet wat hen op de reis te wachten staat. Zij weten alleen het land en vertrekken samen met onbekenden. Vanaf het moment dat de groep vertrekt, kan het spel al beginnen.' },
+        { title: 'Vertrouwen of verdenken?', text: 'Joppe zag al vanaf minuut één hoe fanatiek iedereen het spel speelde. Bij elke opdracht moest hij inschatten wie hem wel en niet kon vertrouwen.' },
+        { title: 'Een bondje met een prijs', text: 'Samenwerken is essentieel. Joppe overleefde de eerste test en executie, maar vloog later alsnog uit door een goed overleg met zijn bondje.' },
+      ],
+      other: 'Lees het reisverhaal van Nuria',
+      otherHref: '/spot-de-eekhoorn/reisverhaal/nuria/',
+    }
+  : {
+      quote: 'De afvallers zitten eigenlijk Wie is de Mol te kijken',
+      role: 'Kandidaat Editie 2',
+      author: 'Geschreven door Jaleesa van der Velden',
+      hero: '/img/spotdeeekhoorn/20240809-123742.jpg',
+      images: [
+        '/img/spotdeeekhoorn/20240730-184900.jpg',
+        '/img/spotdeeekhoorn/20240806-114607.jpg',
+        '/img/spotdeeekhoorn/20240805-213403.jpg',
+        '/img/spotdeeekhoorn/20240806-105610.jpg',
+      ],
+      cards: [
+        { title: 'Van kandidaat naar reisgenoot', text: 'Nuria maakte het avontuur mee met een open hart. Hoe verder ze kwam, hoe meer ze zichzelf verdacht maakte en hoe groter de tunnelvisie werd.' },
+        { title: 'Het avontuur begint onderweg', text: 'Vanaf het begin is iedereen bezig met wie aan het mollen is. Alle kandidaten letten bewust op kleding, woorden en gedrag van de rest.' },
+        { title: 'Vertrouwen of verdenken?', text: 'Ook haar eigen bondje zag haar als verdachte. Toch was Nuria ervan overtuigd dat ze alleen wilde winnen door goed op te letten en eerlijk te blijven.' },
+        { title: 'Een bondje met een prijs', text: 'Voor Nuria was de leukste herinnering juist de mix van spanning, samenwerken en de momenten waarop de groep samen even moest ontspannen.' },
+      ],
+      other: 'Lees het reisverhaal van Joppe',
+      otherHref: '/spot-de-eekhoorn/reisverhaal/joppe/',
+    };
 ---
 
-<Base title={`${titel} – Spot de Eekhoorn`} brand="spot">
-  <p><a href="/spot-de-eekhoorn/wall-of-fame/">← Wall of Fame</a></p>
-  <h1>{titel}</h1>
-  <article class="story">
-    {
-      blocks.map((b) =>
-        b.t === 'img' ? <img src={b.v} alt="" loading="lazy" /> :
-        b.t === 'quote' ? <h2>{b.v}</h2> :
-        b.t === 'h' ? <h2>{b.v}</h2> :
-        <p>{b.v}</p>
-      )
-    }
-  </article>
+<Base title={`${titel} – Spot de Eekhoorn`} brand="spot" cta={false}>
+  <section class="story-hero">
+    <div class="story-hero-copy">
+      <p>Reisverhaal</p>
+      <h1>van {naam === 'joppe' ? 'Joppe' : 'Nuria'}</h1>
+      <blockquote>“{person.quote}”</blockquote>
+      <span>{person.role}</span>
+      <small>{person.author}</small>
+    </div>
+    <img src={person.hero} alt={`${naam} tijdens een Spot de Eekhoorn reis`} />
+  </section>
+
+  <section class="story-cards">
+    {person.cards.map((card, index) => (
+      <article class:list={['story-card', { 'story-card-reverse': index % 2 === 1 }]}>
+        <img src={person.images[index]} alt="" loading="lazy" />
+        <div>
+          <h2>{card.title}</h2>
+          <p>{card.text}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="story-actions">
+    <a class="button" href="/spot-de-eekhoorn/reis-agenda/">Bekijk de reisagenda <b aria-hidden="true">→</b></a>
+    <a class="button" href={person.otherHref}>Lees het reisverhaal van {naam === 'joppe' ? 'Nuria' : 'Joppe'} <b aria-hidden="true">→</b></a>
+  </section>
 </Base>

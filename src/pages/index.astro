@@ -2,37 +2,81 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Hazel Games – Verbinding door te spelen" description="Originele teamspellen en avontuurlijke belevenissen." brand="hub">
-  <section class="hz-hero wavy">
-    <h1>Verbinding door te spelen</h1>
+  <section class="hub-hero wavy">
+    <h1><span>Verbinding door te spelen</span></h1>
     <p>Originele teamspellen en avontuurlijke belevenissen.</p>
   </section>
 
-  <section class="bigcards">
+  <section class="bigcards hub-cards">
     <a class="bigcard" href="/hazel-games/">
-      <img src="/img/ardillawoods/dsc-0267.jpg" alt="Teamspellen" />
-      <div><h2>Teamspellen</h2><p>Voor bedrijven, families, vrienden en grote groepen</p><span class="button">Ontdek de teamspellen</span></div>
+      <img src="/img/ardillawoods/dsc-0267.jpg" alt="Samen een teamspel spelen" />
+      <div>
+        <h2>Teamspellen</h2>
+        <p>Voor bedrijven, families, vrienden en grote groepen</p>
+        <span class="button">Ontdek de teamspellen <b aria-hidden="true">→</b></span>
+      </div>
     </a>
     <a class="bigcard" href="/spot-de-eekhoorn/">
-      <img src="/img/spotdeeekhoorn/20240730-184900.jpg"       alt="Spot de Eekhoorn" />
-            <div><h2>Spot de Eekhoorn</h2><p>Avontuur, spanning en mysterie</p><span class="button">Ontdek het avontuur</span></div>
+      <img src="/img/spotdeeekhoorn/groepsfoto-sde-5.jpg" alt="Deelnemers tijdens een eekhoornavontuur" />
+      <div>
+        <h2>Wie is de eekhoorn?</h2>
+        <p>Avontuur, spanning en mysterie</p>
+        <span class="button">Ontdek het avontuur <b aria-hidden="true">→</b></span>
+      </div>
     </a>
   </section>
 
-  <p class="onlocation"><strong>Wij komen op locatie</strong> – Samen spelen, samen beleven</p>
+  <section class="onlocation">
+    <h2>Wij komen op locatie</h2>
+    <p>Samen spelen, samen beleven</p>
+  </section>
 
-  <section class="intro-band">
+  <section class="intro-band hub-intro">
+    <div class="pics">
+      <img src="/img/ardillawoods/img-20220415-wa0120.jpg" alt="Groep die samen een teamspel speelt" />
+      <img src="/img/ardillawoods/dsc-0156.jpg" alt="Deelnemers tijdens een Hazel Games activiteit" />
+    </div>
     <div>
       <h2>Meer dan een uitje</h2>
       <p>Bij Hazel Games draait het om samen beleven, ontdekken en verbinden. Onze spellen zorgen voor lol, samenwerking en een flinke dosis beleving. Perfect voor een teamdag, bedrijfsuitje, familiedag, vriendenweekend of een onvergetelijk avontuur in de buitenlucht.</p>
-      <a class="button" href="/hazel-games/over-ons/">Ontdek wat wij doen</a>
+      <a class="button" href="/hazel-games/over-ons/">Ontdek wat wij doen <b aria-hidden="true">→</b></a>
     </div>
-    <img src="/img/ardillawoods/img-20220415-wa0120.jpg" alt="" />
-    <img src="/img/ardillawoods/dsc-0156.jpg" alt="" />
   </section>
 
   <section class="quotebar">
-    <blockquote>“Superleuk en perfect georganiseerd! Iedereen was enthousiast.”<cite>– Bedrijfsuitje (65 personen)</cite></blockquote>
-    <blockquote>“Origineel, uitdagend en vooral erg gezellig. Een echte aanrader!”<cite>– Vriendengroep</cite></blockquote>
-    <blockquote>“Een fantastische ervaring met een leuk verhaal en creatieve opdrachten.”<cite>– Familiedag</cite></blockquote>
+    <figure>
+      <blockquote>Superleuk en perfect georganiseerd! Iedereen was enthousiast.</blockquote>
+      <figcaption>– Bedrijfsuitje (65 personen)</figcaption>
+    </figure>
+    <figure>
+      <blockquote>Origineel, uitdagend en vooral erg gezellig. Een echte aanrader!</blockquote>
+      <figcaption>– Vriendengroep</figcaption>
+    </figure>
+    <figure>
+      <blockquote>Een fantastische ervaring met een leuk verhaal en creatieve opdrachten.</blockquote>
+      <figcaption>– Familiedag</figcaption>
+    </figure>
+  </section>
+
+  <section class="home-trust">
+    <h2><span>Met een gerust gevoel op avontuur</span></h2>
+    <p>Onze reisactiviteiten van Wie is de eekhoorn?</p>
+    <div class="home-trust-grid">
+      <a href="/spot-de-eekhoorn/#vvkr">
+        <span class="trust-icon trust-vvkr" aria-hidden="true">M</span>
+        <strong>VvKR</strong>
+        <small>Aangesloten bij de Vereniging van Kleinreisorganisaties</small>
+      </a>
+      <a href="/spot-de-eekhoorn/garantieregeling/">
+        <span class="trust-icon" aria-hidden="true">✓</span>
+        <strong>STO Garant</strong>
+        <small>Aangesloten bij STO Garant</small>
+      </a>
+      <a href="/spot-de-eekhoorn/kompas-duurzaam-reizen/">
+        <span class="trust-icon" aria-hidden="true">♧</span>
+        <strong>Kompas Duurzaam Reizen</strong>
+        <small>Wij hebben het Kompas Duurzaam Reizen onderschreven</small>
+      </a>
+    </div>
   </section>
 </Base>

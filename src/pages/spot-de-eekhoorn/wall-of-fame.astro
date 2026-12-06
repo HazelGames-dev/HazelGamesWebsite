@@ -5,25 +5,70 @@ import videos from '../../data/aftermovies.js';
 ---
 
 <Base title="Wall of Fame – Spot de Eekhoorn" description="Alle winnaars en afvallers van afgelopen Spot de Eekhoorn reizen." brand="spot" heroTitle="Wall of Fame" heroSub="Ontdek welke teams de eekhoorn al wisten te ontmaskeren!">
-  <h2>Afgelopen reizen</h2>
-  <div class="trips">
+  <section class="fame-recent">
+    <h2>Afgelopen reizen</h2>
     {
-      reizen.map((r) => {
+      reizen.slice(0, 2).map((r, index) => {
         const video = r.aftermovie && videos[r.aftermovie];
+        const fallback = index === 0
+          ? '/img/spotdeeekhoorn/groepsfoto-sde-5.jpg'
+          : '/img/spotdeeekhoorn/20240809-123742.jpg';
         return (
-          <section class="trip">
-            <h2>{r.datum}</h2>
-            <ul class="plain">
-              {r.regels.map((l) => (l.startsWith('- ') ? <li class="sub">{l.slice(2)}</li> : <li>{l}</li>))}
-            </ul>
-            {video && <p><a class="button" href={video}>Aftermovie</a></p>}
-            {r.verhalen.length > 0 && (
-              <p>Reisverhalen: {r.verhalen.map((v, i) => <><a href={v.href}>{v.naam}</a>{i < r.verhalen.length - 1 ? ', ' : ''}</>)}</p>
-            )}
-            {r.fotos.map((f) => <img src={f} alt={`Groepsfoto ${r.datum}`} loading="lazy" />)}
-          </section>
+          <article class="fame-trip">
+            <img src={r.fotos[0] || fallback} alt={`Groepsfoto ${r.datum}`} loading="lazy" />
+            <div class="fame-trip-copy">
+              <ul>
+                <li class="fame-date">{r.datum}</li>
+                {r.regels.slice(0, 7).map((l) => (
+                  <li class={l.startsWith('- ') ? 'fame-detail' : ''}>{l.startsWith('- ') ? l.slice(2) : l}</li>
+                ))}
+              </ul>
+            </div>
+            {video && <a class="button fame-aftermovie" href={video}>Bekijk<br />aftermovie <b aria-hidden="true">→</b></a>}
+          </article>
         );
       })
     }
-  </div>
+  </section>
+
+  {reizen[1]?.verhalen?.length > 0 && (
+    <section class="fame-stories">
+      {reizen[1].verhalen.map((v) => (
+        <a class="fame-story" href={v.href}>
+          <img src={v.naam === 'Joppe' ? '/img/spotdeeekhoorn/whatsapp-image-2026-08-21-at-10.10.56.jpg' : '/img/spotdeeekhoorn/20240809-123742.jpg'} alt="" loading="lazy" />
+          <div>
+            <h3>Reisverhaal</h3>
+            <p>Lees het verhaal van {v.naam} vol onverwachte wendingen.</p>
+            <span>Lees het verhaal <b aria-hidden="true">→</b></span>
+          </div>
+        </a>
+      ))}
+    </section>
+  )}
+
+  <section class="fame-editions">
+    <h2>Eerdere edities</h2>
+    <div class="edition-list">
+      {reizen.slice(2).map((r) => (
+        <details>
+          <summary>
+            <span>{r.datum}</span>
+            <b>{r.regels.find((l) => l.startsWith('Mol:') || l.startsWith('Eekhoorn:'))?.replace(/^(Mol|Eekhoorn): /, '') || 'Mysterie'}</b>
+            <b>{r.regels.find((l) => l.includes('finalist'))?.replace(/^(Winnend|Verliezend) finalist: /, '') || 'Team'}</b>
+            <b>{r.fotos.length ? 'Foto’s' : 'Edities'}</b>
+          </summary>
+          <ul>
+            {r.regels.map((l) => (
+              <li class={l.startsWith('- ') ? 'fame-detail' : ''}>{l.startsWith('- ') ? l.slice(2) : l}</li>
+            ))}
+            {r.verhalen.length > 0 && (
+              <li>Reisverhalen: {r.verhalen.map((v, i) => <><a href={v.href}>{v.naam}</a>{i < r.verhalen.length - 1 ? ', ' : ''}</>)}</li>
+            )}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <a class="fame-agenda" href="/spot-de-eekhoorn/reis-agenda/">Bekijk de reisagenda <b aria-hidden="true">→</b></a>
 </Base>

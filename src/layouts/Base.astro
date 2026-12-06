@@ -6,12 +6,24 @@ import SpotHero from '../components/SpotHero.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 
-const { title, description = '', brand = 'hub', heroTitle = '', heroSub = '', heroPhoto = '', cta = brand !== 'spot' } = Astro.props;
+const {
+  title,
+  description = '',
+  brand = 'hub',
+  heroTitle = '',
+  heroSub = '',
+  heroPhoto = '',
+  cta = brand !== 'spot',
+  ctaTitle,
+  ctaText,
+  ctaButton,
+  ctaHref,
+} = Astro.props;
 const isSpot = brand === 'spot';
 
 const menu = [
   { label: 'Teamspellen', href: '/hazel-games/' },
-  { label: 'Spot de Eekhoorn', href: '/spot-de-eekhoorn/', items: [
+  { label: brand === 'hub' ? 'Wie is de eekhoorn?' : 'Spot de Eekhoorn', href: '/spot-de-eekhoorn/', items: [
     ['Dag', '/spot-de-eekhoorn/dag/'],
     ['Weekend', '/spot-de-eekhoorn/weekend/'],
     ['Reisagenda', '/spot-de-eekhoorn/reis-agenda/'],
@@ -70,7 +82,7 @@ const socials = [
     {isSpot && heroTitle && <SpotHero title={heroTitle} sub={heroSub} photo={heroPhoto} />}
     <main class={isSpot ? 'spot-main' : ''}><slot /></main>
     {isSpot && <TrustStrip />}
-    {cta && <CtaBand />}
+    {cta && <CtaBand title={ctaTitle} text={ctaText} button={ctaButton} href={ctaHref} />}
     <footer class="site-footer">
       <div class="footer-grid">
         <a class="footer-logo" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
@@ -88,7 +100,7 @@ const socials = [
           <h3><a href="/hazel-games/over-ons/">Over ons</a></h3>
         </div>
         <div>
-          <h3>Contact</h3>
+          <h3>Interesse</h3>
           <a href={`tel:${contact.phone}`}>{contact.phoneLabel}</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
           <p class="socials">{socials.map(([n, h, s]) => <a href={h} aria-label={n} class="social">{s}</a>)}</p>

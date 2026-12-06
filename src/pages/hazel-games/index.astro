@@ -3,49 +3,61 @@ import Base from '../../layouts/Base.astro';
 import { spellen } from '../../data/site.js';
 const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
 ---
-<Base title="Teamspellen – Hazel Games" description="Ontdek onze teamspellen voor bedrijven, families en vrienden." brand="ardilla">
-  <section class="hz-hero wavy">
+<Base
+  title="Teamspellen – Hazel Games"
+  description="Ontdek onze teamspellen voor bedrijven, families en vrienden."
+  brand="ardilla"
+  ctaTitle="Welk teamspel past bij jullie?"
+  ctaText="We denken graag met je mee over de beste keuze voor jullie groep en wensen."
+  ctaButton="Vraag vrijblijvend advies"
+>
+  <section class="team-hero wavy">
     <h1>Samen spelen. Samen beleven.</h1>
     <p>Ontdek onze teamspellen voor bedrijven, families en vrienden.</p>
   </section>
 
   <div class="filters">
-    <button class="pill on" data-f="all">Alle spellen</button>
-    <button class="pill" data-f="10-30">10–30 personen</button>
-    <button class="pill" data-f="30-100">30–100 personen</button>
+    <button class="pill on" data-f="all"><span aria-hidden="true">≡</span> Alle spellen</button>
+    <button class="pill" data-f="10-30"><span aria-hidden="true">♣</span> 10–30 personen</button>
+    <button class="pill" data-f="30-100"><span aria-hidden="true">♣</span> 30–100 personen</button>
   </div>
 
-  <div id="lijst">
+  <div id="lijst" class="team-list">
     {spellen.map((s) => s.rain ? (
       <aside class="rain">
-        <strong>Regen? Geen spelbreker!</strong> Ook bij slecht weer kunnen jullie gewoon spelen!
-        <span>10–30 personen: Pubgames · 30–100 personen: FunBox Battle</span>
+        <div class="rain-weather" aria-hidden="true">☂</div>
+        <div class="rain-copy">
+          <h2>Regen? Geen spelbreker!</h2>
+          <p>Ook bij slecht weer kunnen jullie gewoon spelen!</p>
+        </div>
+        <div class="rain-options">
+          <span><b>♣</b> 10–30 personen:<strong>Pubgames</strong></span>
+          <span><b>♣</b> 30–100 personen:<strong>FunBox Battle</strong></span>
+        </div>
       </aside>
     ) : (
       <article class="spel" id={s.id} data-min={s.min} data-max={s.max}>
         <img src={s.foto} alt={s.naam} loading="lazy" />
-        <div>
+        <div class="spel-copy">
           <h2>{s.naam}</h2>
           <p>{s.tekst}</p>
-          <p class="meta"><span class="who">{s.min}–{s.max} personen</span> <span class="time">{s.duur}</span></p>
-          <a class="button ghost" href={s.href}>Meer info</a>
+          <p class="meta">
+            <span class="who"><b aria-hidden="true">♣</b> {s.min}–{s.max} personen</span>
+            <span class="time"><b aria-hidden="true">◷</b> {s.duur}</span>
+          </p>
+          <a class="button ghost" href={s.href}>Bekijk brochure</a>
         </div>
         <div class="scores">
           {s.score.map((n, i) => (
-            <div>{lbl[i]} <span class="blocks">{[1,2,3,4,5].map((k) => <i class={k <= n ? 'f' : ''}></i>)}</span></div>
+            <div>
+              <span class="score-label"><b aria-hidden="true">{i === 0 ? '⚡' : i === 1 ? '⌖' : '♣'}</b>{lbl[i]}</span>
+              <span class="blocks">{[1,2,3,4,5].map((k) => <i class={k <= n ? 'f' : ''}></i>)}</span>
+            </div>
           ))}
         </div>
       </article>
     ))}
   </div>
-
-  <section class="intro-band">
-    <div>
-      <h2>Welk teamspel past bij jullie?</h2>
-      <p>We denken graag met je mee over de beste keuze voor jullie groep en wensen.</p>
-      <a class="button" href="/hazel-games/contact/">Vraag vrijblijvend advies</a>
-    </div>
-  </section>
 
   <script is:inline>
     const btns = document.querySelectorAll('.filters .pill');

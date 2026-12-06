@@ -4,27 +4,46 @@ import { contact } from '../../data/site.js';
 ---
 
 <Base title="Contact – Hazel Games" description="Vragen, een idee of direct een uitje boeken?" brand="ardilla" cta={false}>
-  <section class="hz-hero wavy">
-    <h1>Contact</h1>
-    <p>Vragen, een idee of direct een uitje boeken? We denken graag met je mee!</p>
+  <section class="contact-hero wavy">
+    <div class="contact-hero-copy">
+      <h1>Contact</h1>
+      <p>Vragen, een idee of direct<br />een uitje boeken?<br /><span>We denken graag met je mee!</span></p>
+    </div>
+    <img src="/img/ardillawoods/dsc-0267.jpg" alt="Samen plezier maken tijdens een Hazel Games activiteit" />
   </section>
 
-  <div class="formgrid">
-    <form class="formcard" action={contact.formAction} method="POST">
-      <label>Naam * <input name="naam" required /></label>
-      <label>Organisatie (optioneel) <input name="organisatie" /></label>
-      <label>E-mailadres * <input name="email" type="email" required /></label>
-      <label>Telefoonnummer <input name="telefoon" type="tel" /></label>
-      <label>Je bericht * <textarea name="bericht" rows="6" required></textarea></label>
+  <section class="contact-layout">
+    <form class="contact-form" action={contact.formAction} method="POST">
+      <h2>Stuur een bericht</h2>
+      <div class="form-fields">
+        <label>Naam * <input name="naam" required /></label>
+        <label>Organisatie (optioneel) <input name="organisatie" /></label>
+        <label>E-mailadres * <input name="email" type="email" required /></label>
+        <label>Telefoonnummer <input name="telefoon" type="tel" /></label>
+        <label class="message-field">Je bericht * <textarea name="bericht" rows="6" required></textarea></label>
+      </div>
       <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <p>Door te versturen ga je akkoord met de <a href="/docs/privacyverklaring-ardilla-woods.pdf">privacyverklaring</a>.</p>
-      <button class="button" type="submit">Verstuur bericht</button>
+      <p class="privacy-note">Door te versturen ga je akkoord met de <a href="/docs/privacyverklaring-ardilla-woods.pdf">privacyverklaring</a>.</p>
+      <button class="button" type="submit">Verstuur bericht <b aria-hidden="true">→</b></button>
     </form>
-    <div class="contactgrid">
+
+    <div class="direct-contact">
       <h2>Liever direct contact?</h2>
-      <a class="contactlink" href={`tel:${contact.phone}`}>Bel of WhatsApp: {contact.phoneLabel}</a>
-      <a class="contactlink" href={`mailto:${contact.email}`}>Mail ons: {contact.email}</a>
-      <p>Samen iets vets beleven? Of het nu gaat om een teamuitje, familiedag, vriendenweekend of meerdaagse reis: we helpen je graag om er iets bijzonders van te maken!</p>
+      <a class="contactlink" href={`tel:${contact.phone}`}>
+        <span class="contact-icon" aria-hidden="true">⌕</span>
+        <span><strong>Bel of WhatsApp</strong><small>{contact.phoneLabel}</small></span>
+        <b aria-hidden="true">›</b>
+      </a>
+      <a class="contactlink" href={`mailto:${contact.email}`}>
+        <span class="contact-icon mail-icon" aria-hidden="true">✉</span>
+        <span><strong>Mail ons</strong><small>{contact.email}</small></span>
+        <b aria-hidden="true">›</b>
+      </a>
     </div>
-  </div>
+  </section>
+
+  <section class="contact-final">
+    <h2>Samen iets vets beleven?</h2>
+    <p>Of het nu gaat om een teamuitje, familiedag, vriendenweekend of meerdaagse reis:<br />we helpen je graag om er iets bijzonders van te maken!</p>
+  </section>
 </Base>

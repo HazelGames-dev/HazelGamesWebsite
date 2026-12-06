@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+const p = '/img/spotdeeekhoorn/';
+---
+
+<Base title="Frankrijk editie 2027 – Spot de Eekhoorn" description="Een Spot de Eekhoorn spelreis door Frankrijk." brand="spot" heroTitle="Frankrijk" heroSub="27 april t/m 2 mei 2027">
+  <section class="trip-facts">
+    <article><span aria-hidden="true">●</span><div><strong>Locatie</strong><small>Frankrijk</small></div></article>
+    <article><span aria-hidden="true">€</span><div><strong>Prijs</strong><small>€800 pp.<br />Inbegrepen ontbijt, vervoer en spellen</small></div></article>
+    <article><span aria-hidden="true">▣</span><div><strong>Programma</strong><small>Geheim! Prachtige locaties en zenuwslopende spellen.</small></div></article>
+  </section>
+
+  <section class="trip-game">
+    <img src={p + 'groepsfoto-sde-5.jpg'} alt="Deelnemers tijdens een spelreis" loading="lazy" />
+    <div>
+      <h2>Het spel</h2>
+      <p>Jullie spelen samen verschillende spellen om geld te verdienen voor de pot. Een kandidaat probeert als eekhoorn de andere kandidaten een rad voor de ogen te draaien.</p>
+    </div>
+  </section>
+
+  <section class="trip-process">
+    <article><h3>Voor de reis</h3><ul><li>Mollicitatie en vragenlijst</li><li>Stillte rondom het spel</li><li>Paklijst en weerbericht</li></ul></article>
+    <article><h3>Tijdens de reis</h3><ul><li>Gevarieerde spelprogramma’s</li><li>Samen reizen en ontspannen</li><li>Dagelijkse tests en executies</li></ul></article>
+    <article><h3>Na de reis</h3><ul><li>Foto-overzicht van de reis</li><li>Deelnemers blijven in contact</li><li>Herbeleef je avontuur</li></ul></article>
+  </section>
+
+  <section class="trip-gallery">
+    <article><img src={p + '20240727-120016.jpg'} alt="Franse omgeving" loading="lazy" /><h3>Verblijf</h3><p>Een gezellige basis voor de hele groep.</p></article>
+    <article><img src={p + 'img-20240726-wa0017.jpg'} alt="Spelopdracht" loading="lazy" /><h3>Opdrachten</h3><p>Originele opdrachten in kleine teams.</p></article>
+    <article><img src={p + 'test.png'} alt="Testprogramma" loading="lazy" /><h3>Test & executie</h3><p>Zenuwslopende tests en een echte finale.</p></article>
+    <article><img src={p + 'finale-diner.jpg'} alt="Finale" loading="lazy" /><h3>Finale</h3><p>De winnaar krijgt uiteindelijk de pot en de eer.</p></article>
+  </section>
+
+  <a class="trip-interest" href="/spot-de-eekhoorn/interesse/">Meld je aan of stel je vraag <b aria-hidden="true">→</b></a>
+</Base>

@@ -1,33 +1,56 @@
 ---
 import Base from '../../layouts/Base.astro';
 const reizen = [
-  { datum: '27 april t/m 2 mei 2027', regels: ['Een reis met onbekenden', 'Frankrijk', '8-12 kandidaten'] },
-  { datum: '24 - 29 juli 2027', regels: ['Exclusief Hajraa leden!', 'Frankrijk', '9-12 kandidaten'] },
   {
+    titel: 'Frankrijk',
+    datum: '27 april t/m 2 mei 2027',
+    regels: ['Een reis met onbekenden', 'Frankrijk', '8-12 kandidaten'],
+    foto: '/img/spotdeeekhoorn/20240727-120016.jpg',
+    link: '/spot-de-eekhoorn/frankrijk/',
+  },
+  {
+    titel: 'Zuid-Afrika',
     datum: '12 t/m 23 augustus 2027',
     regels: ['Spot de Eekhoorn x Budget Safari', 'Zuid-Afrika !', '8-12 kandidaten'],
     link: '/spot-de-eekhoorn/zuid-afrika/',
+    foto: '/img/spotdeeekhoorn/20240727-120016.jpg',
   },
 ];
 ---
 
 <Base title="Reisagenda – Spot de Eekhoorn" description="De komende Spot de Eekhoorn reizen." brand="spot" heroTitle="Reisagenda" heroSub="Ga op avontuur met onbekenden. Wie weet de eekhoorn te ontmaskeren?">
-  <h2>Komende reizen</h2>
-  <div class="cards">
+  <section class="agenda-trips">
+    <h2>Komende reizen</h2>
     {
       reizen.map((r) => (
-        <div class="card">
-          <h3>{r.datum}</h3>
-          <ul class="plain">{r.regels.map((x) => <li>{x}</li>)}</ul>
-          {r.link && <a class="button" href={r.link}>Meer informatie</a>}
-        </div>
+        <article class="agenda-trip">
+          <img src={r.foto} alt={r.titel} loading="lazy" />
+          <div class="agenda-trip-copy">
+            <h3>{r.titel}</h3>
+            <ul>
+              {r.regels.map((x, i) => (
+                <li class={i === 0 ? 'agenda-locationless' : ''}>{x}</li>
+              ))}
+            </ul>
+            {r.link
+              ? <a class="button" href={r.link}>Meer informatie <b aria-hidden="true">→</b></a>
+              : <a class="button" href="/spot-de-eekhoorn/interesse/">Meer informatie <b aria-hidden="true">→</b></a>}
+          </div>
+        </article>
       ))
     }
+  </section>
+
+  <div class="agenda-actions">
+    <section class="agenda-action">
+      <span class="agenda-action-icon" aria-hidden="true">◇</span>
+      <p><strong>Staat jouw volgorde avontuur er nog niet bij?</strong><small>Lijkt het je leuk om in de toekomst mee te gaan? Vul het interesseformulier in op de interesselijst.</small></p>
+      <a class="button" href="/spot-de-eekhoorn/interesse/">Interesselijst <b aria-hidden="true">→</b></a>
+    </section>
+    <section class="agenda-action">
+      <span class="agenda-action-icon" aria-hidden="true">♣</span>
+      <p><strong>Heb je zelf een groep om mee op pad te gaan?</strong></p>
+      <a class="button" href="/hazel-games/contact/">Contact <b aria-hidden="true">→</b></a>
+    </section>
   </div>
-  <p>
-    Lijkt het jou leuk om een keertje mee te doen, maar komen deze reizen niet goed uit? Vul dan geheel vrijblijvend
-    het interesse formulier in! Dan nemen we contact met je op bij het plannen van de volgende reis.
-  </p>
-  <p><a class="button" href="/spot-de-eekhoorn/interesse/">Interesse lijst</a></p>
-  <img class="wide" src="/img/spotdeeekhoorn/caa5af1b-6349-4970-829f-84b24252d058.jpg" alt="Spot de Eekhoorn" loading="lazy" />
 </Base>

@@ -3,28 +3,39 @@ import Base from '../../layouts/Base.astro';
 import { contact } from '../../data/site.js';
 ---
 
-<Base title="Interesse – Spot de Eekhoorn" description="Vul geheel vrijblijvend het interesseformulier in." brand="spot" heroTitle="Interesselijst" heroSub="Ook een keertje Spot de Eekhoorn spelen? Vul geheel vrijblijvend het formulier in.">
+<Base title="Interesse – Spot de Eekhoorn" description="Vul geheel vrijblijvend het interesseformulier in." brand="spot" heroTitle="Interesselijst" heroSub="Wil jij graag mee op een van onze volgende spelreizen? Zet je vrijblijvend op de interesselijst en als eerste hoor je van ons nieuwe reizen, data en bestemmingen!">
+  <section class="interest-layout">
+    <div class="interest-benefits">
+      <article>
+        <span aria-hidden="true">▦</span>
+        <p><strong>Als eerste op de hoogte van nieuwe reizen</strong></p>
+      </article>
+      <article>
+        <span aria-hidden="true">♧</span>
+        <p><strong>Ontvang updates over data en bestemmingen</strong></p>
+      </article>
+      <article>
+        <span aria-hidden="true">♢</span>
+        <p><strong>Geheel vrijblijvend</strong></p>
+      </article>
+    </div>
 
-  <p>Ook een keertje Spot de Eekhoorn spelen? Vul geheel vrijblijvend het interesseformulier in.</p>
-  <p>Bij vragen of voor meer informatie kan je ook altijd mailen naar <a href="mailto:info@hazelgames.nl">info@hazelgames.nl</a>.</p>
-
-  <form action={contact.formAction} method="POST">
-    <input type="hidden" name="_subject" value="Interesse Spot de Eekhoorn" />
-    <label>Naam * <input name="naam" required /></label>
-    <label>E-mail * <input name="email" type="email" required /></label>
-    <label>Telefoonnummer <input name="telefoon" type="tel" /></label>
-    <label>
-      Waar heb je interesse in?
-      <select name="interesse">
-        <option>Een reis</option>
-        <option>Een weekend met eigen groep</option>
-        <option>Een dag(deel) met eigen groep</option>
-        <option>Weet ik nog niet</option>
-      </select>
-    </label>
-    <label>Bericht <textarea name="bericht" rows="5"></textarea></label>
-    <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <p>* Door op versturen te klikken ga je akkoord met de <a href="/docs/privacyverklaring-spot-de-eekhoorn.pdf">privacyverklaring</a>.</p>
-    <button class="button" type="submit">Versturen</button>
-  </form>
+    <form class="interest-form" action={contact.formAction} method="POST">
+      <input type="hidden" name="_subject" value="Interesse Spot de Eekhoorn" />
+      <label>Voornaam * <input name="voornaam" placeholder="Vul je voornaam in" required /></label>
+      <label>Achternaam * <input name="achternaam" placeholder="Vul je achternaam in" required /></label>
+      <label>E-mailadres * <input name="email" type="email" placeholder="Vul je e-mailadres in" required /></label>
+      <label>
+        Opmerkingen (optioneel)
+        <textarea name="bericht" rows="3" placeholder="Bijvoorbeeld: voorkeur voor een bepaalde bestemming of periode"></textarea>
+      </label>
+      <label class="interest-check">
+        <input name="nieuwe_spelreizen" type="checkbox" />
+        <span>Ja, ik ontvang graag updates over nieuwe spelreizen van Spot de Eekhoorn.</span>
+      </label>
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="interest-privacy">Door op versturen te klikken ga je akkoord met de <a href="/docs/privacyverklaring-spot-de-eekhoorn.pdf">privacyverklaring</a>.</p>
+      <button class="button" type="submit">Zet mij op de interesselijst <b aria-hidden="true">→</b></button>
+    </form>
+  </section>
 </Base>

@@ -2,10 +2,10 @@
 import Base from '../../layouts/Base.astro';
 const p = '/img/ardillawoods/';
 const team = [
-  ['Debbie', 'Oprichter & spelmaker', 'ik-1.png'],
-  ['Sanne', 'Rechterhand op kantoor, werkt iedere week een dag mee', 'sanne.png'],
-  ['Joppe', 'Reisleider', 'joppe.png'],
-  ['Simone', 'Reisleider', ''],
+  ['Debbie', 'Oprichter & spelmaker', 'debbie.jpg', 'Bedenkt de spellen, regelt de afspraken én zorgt voor een gezellige sfeer.'],
+  ['Sanne', 'Rechterhand op kantoor', 'sanne.png', 'Werkt iedere week een dag mee en helpt met alles wat bij het verzorgen van spelletjes komt kijken.'],
+  ['Joppe', 'Reisleider', 'joppe.png', 'Gaat zo nu en dan mee als reisleider bij Spot de Eekhoorn en maakt zo ook het avontuur extra leuk!'],
+  ['Simone', 'Reisleider', '668a6520.jpg', 'Gaat ook regelmatig mee als reisleider bij Spot de Eekhoorn en kent het team daardoor al goed.'],
 ];
 const tijd = [
   ['2021', 'Oprichting Ardilla Woods', 'Start van de teamspellen.'],
@@ -15,35 +15,66 @@ const tijd = [
 ---
 
 <Base title="Over ons – Hazel Games" description="Het verhaal achter Hazel Games." brand="ardilla" cta={false}>
-  <section class="hz-hero wavy">
-    <h1>Over ons</h1>
-    <p>Het verhaal achter Hazel Games.</p>
+  <section class="about-hero wavy">
+    <div class="about-hero-copy">
+      <h1>Over ons</h1>
+      <p>Het verhaal achter<br />Hazel Games.</p>
+    </div>
+    <img src={p + 'dsc-0267.jpg'} alt="Team tijdens een Hazel Games activiteit" />
   </section>
 
-  <h2>Een passie voor spelletjes die een beetje uit de hand liep…</h2>
-  <p>In 2021 richtte Debbie het bedrijf op dat inmiddels Hazel Games heet. Want waarom zouden we alleen spelletjes spelen als we ze ook zelf kunnen bedenken en maken?</p>
+  <section class="about-story">
+    <div class="about-story-copy">
+      <h2>Een passie voor spelletjes die een beetje uit de hand liep…</h2>
+      <p>In 2021 richtte Debbie het bedrijf op dat inmiddels Hazel Games heet. Want waarom zouden we alleen spelletjes spelen als we ze ook zelf kunnen bedenken en maken?</p>
+      <p>We houden van uitdagende teamspellen en zien graag hoe samen spelen zorgt voor samenwerking, ontspanning en een onvergetelijk gevoel.</p>
+    </div>
+    <div class="about-timeline" aria-label="Geschiedenis">
+      {tijd.map(([year, title, text], index) => (
+        <div class:list={['timeline-step', { last: index === tijd.length - 1 }]}>
+          <b>{year}</b>
+          <span><strong>{title}</strong><small>{text}</small></span>
+        </div>
+      ))}
+    </div>
+  </section>
 
-  <ol class="timeline">
-    {tijd.map(([j, t, s]) => <li><strong>{j}</strong> {t}<br /><span>{s}</span></li>)}
-  </ol>
+  <section class="about-team">
+    <h2>Samen maken we de leukste spellen</h2>
+    <p>Hazel Games is vooral Debbie's avontuur, ondersteund door vrienden en familie.</p>
+    <div class="team-mates">
+      {team.map(([n, r, f, d]) => (
+        <article class="mate">
+          <img src={p + f} alt={n} loading="lazy" />
+          <div>
+            <h3>{n}</h3>
+            <span class="mate-role">{r}</span>
+            <p>{d}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
 
-  <h2>Samen maken we de leukste spellen</h2>
-  <p>Hazel Games is vooral Debbie's avontuur, ondersteund door vrienden en familie.</p>
-  <div class="mates">
-    {team.map(([n, r, f]) => (
-      <div class="mate">
-        {f ? <img src={p + f} alt={n} loading="lazy" /> : <div class="ph">{n[0]}</div>}
-        <h3>{n}</h3><p>{r}</p>
-      </div>
+  <section class="about-gallery" aria-label="Teammomenten">
+    {[
+      ['dsc-0395.jpg', 'Samenwerken'],
+      ['dsc-0461.jpg', 'Beleven'],
+      ['img-20220415-wa0212.jpg', 'Samen plezier maken'],
+    ].map(([f, label]) => (
+      <figure>
+        <img src={p + f} alt={label} loading="lazy" />
+      </figure>
     ))}
-  </div>
+  </section>
 
-  <div class="photo-row">
-    {['img-20220415-wa0212.jpg', 'dsc-0395.jpg', 'dsc-0461.jpg'].map((f) => <figure><img src={p + f} alt="" loading="lazy" /></figure>)}
-  </div>
-
-  <section class="purple-band">
-    <h2>Verbinding door te spelen</h2>
-    <p>We houden van avontuur, gezelligheid, een gezonde dosis competitie en vooral heel veel plezier. Het allerleukste? Andere mensen zien genieten van de spellen die wij met zoveel plezier bedenken.</p>
+  <section class="about-final">
+    <div>
+      <h2>Verbinding door te spelen</h2>
+      <p>Wij houden van avontuur, gezelligheid, een gezonde dosis competitie en vooral heel veel plezier. En voor ons is het allerleukste om te zien dat mensen met één van onze spellen net zo hard genieten als wij!</p>
+    </div>
+    <div class="about-squirrel" aria-hidden="true">
+      <span>🐿</span>
+    </div>
   </section>
 </Base>
