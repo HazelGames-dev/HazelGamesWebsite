@@ -23,26 +23,25 @@ const isSpot = brand === 'spot';
 
 const menu = [
   { label: 'Teamspellen', href: '/hazel-games/' },
-  { label: brand === 'hub' ? 'Wie is de eekhoorn?' : 'Spot de Eekhoorn', href: '/spot-de-eekhoorn/', items: [
+  { label: 'Wie is de Eekhoorn?', href: '/spot-de-eekhoorn/', items: [
     ['Dag', '/spot-de-eekhoorn/dag/'],
     ['Weekend', '/spot-de-eekhoorn/weekend/'],
     ['Reisagenda', '/spot-de-eekhoorn/reis-agenda/'],
     ['Wall of Fame', '/spot-de-eekhoorn/wall-of-fame/'],
     ['Interesselijst', '/spot-de-eekhoorn/interesse/'],
-    ['Duurzaam reizen', '/spot-de-eekhoorn/kompas-duurzaam-reizen/'],
   ]},
   { label: 'Over ons', href: '/hazel-games/over-ons/' },
   { label: 'Contact', href: '/hazel-games/contact/' },
 ];
 const docsHazel = [
-  ['Privacyverklaring', '/docs/privacyverklaring-ardilla-woods.pdf'],
   ['Algemene voorwaarden', '/docs/algemene-voorwaarden.pdf'],
+  ['Privacyverklaring', '/docs/privacyverklaring-ardilla-woods.pdf'],
 ];
 const docsSpot = [
-  ['Algemene voorwaarden Spot', '/docs/algemene-voorwaarden-oktober-2024.pdf'],
-  ['Garantieregeling', '/spot-de-eekhoorn/garantieregeling/'],
+  ['Algemene voorwaarden', '/docs/algemene-voorwaarden-oktober-2024.pdf'],
+  ['Privacyverklaring', '/docs/privacyverklaring-spot-de-eekhoorn.pdf'],
+  ['Garantieregeling', 'https://sto-garant.nl/'],
   ['Huisregels', '/docs/spot-de-eekhoorn-huisregels.pdf'],
-  ['Privacyverklaring Spot', '/docs/privacyverklaring-spot-de-eekhoorn.pdf'],
 ];
 const path = Astro.url.pathname;
 const section = (href) => {
@@ -69,7 +68,10 @@ const socials = [
   </head>
   <body data-brand={brand} class={isSpot ? 'spot' : 'hazel'}>
     <header class="site-header">
-      <a class="brand" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
+      <div class="header-brand">
+        <a class="brand" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
+        <span>Let the games begin!</span>
+      </div>
       <nav>
         {menu.map((m) => (
           <div class="nav-item">
@@ -84,30 +86,47 @@ const socials = [
     {isSpot && <TrustStrip />}
     {cta && <CtaBand title={ctaTitle} text={ctaText} button={ctaButton} href={ctaHref} />}
     <footer class="site-footer">
-      <div class="footer-grid">
-        <a class="footer-logo" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
-        <div>
-          <h3>Spot de Eekhoorn</h3>
-          <a href="/spot-de-eekhoorn/dag/">Dag</a>
-          <a href="/spot-de-eekhoorn/weekend/">Weekend</a>
-          <a href="/spot-de-eekhoorn/reis-agenda/">Reisagenda</a>
-          <a href="/spot-de-eekhoorn/wall-of-fame/">Wall of Fame</a>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
+          <p>Let the games begin!</p>
         </div>
-        <div>
-          <h3><a href="/hazel-games/">Teamspellen</a></h3>
-        </div>
-        <div>
-          <h3><a href="/hazel-games/over-ons/">Over ons</a></h3>
-        </div>
-        <div>
-          <h3>Interesse</h3>
-          <a href={`tel:${contact.phone}`}>{contact.phoneLabel}</a>
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <a href={`tel:${contact.phone}`}>+31 6 42 86 64 30</a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <p class="socials">{socials.map(([n, h, s]) => <a href={h} aria-label={n} class="social">{s}</a>)}</p>
+          <div class="socials">
+            {socials.map(([n, h]) => (
+              <a href={h} aria-label={n} class:list={['social', n.toLowerCase()]}>
+                {n === 'Instagram' ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle class="social-dot" cx="17.5" cy="6.5" r="1" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.8 1.7-4.8 4.9V10H7v3h3v8z" /></svg>
+                )}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
-      <ul class="docs">{[...docsHazel, ...docsSpot].map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      <div class="footer-legal">
+        <div class="footer-legal-row">
+          <strong>Hazel Games</strong>
+          {docsHazel.map(([label, href]) => <a href={href}>{label}</a>)}
+        </div>
+        <div class="footer-legal-row">
+          <strong>Spot de Eekhoorn</strong>
+          {docsSpot.map(([label, href]) => <a href={href}>{label}</a>)}
+        </div>
+      </div>
       <p class="copy">© {new Date().getFullYear()} Hazel Games. Alle rechten voorbehouden.</p>
     </footer>
+    <script is:inline>
+      document.querySelectorAll('a').forEach((link) => {
+        if (!link.closest('.site-header nav') && !link.closest('.hub-cards') && !link.closest('.brand, .footer-logo, .cta-image-contact')) {
+          link.target = '_blank';
+          link.relList.add('noopener');
+        }
+      });
+    </script>
   </body>
 </html>
