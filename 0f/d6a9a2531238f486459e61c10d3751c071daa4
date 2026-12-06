@@ -1,0 +1,19 @@
+src/data/site.js
+  s_99b655ce08d461::t_9fac6327ab5bb9 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "0fd6a9a2531238f486459e61c10d3751c071daa4",
+  "prompts": {},
+  "sessions": {
+    "s_99b655ce08d461": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "0581575a-6bfc-4b5c-b9a9-0c47b1379133",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "Sanne <sannevandeven88@gmail.com>"
+    }
+  }
+}
