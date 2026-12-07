@@ -7,19 +7,19 @@ const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
   title="Teamspellen – Hazel Games"
   description="Ontdek onze teamspellen voor bedrijven, families en vrienden."
   brand="ardilla"
+  cta={false}
   ctaTitle="Welk teamspel past bij jullie?"
   ctaText="We denken graag met je mee over de beste keuze voor jullie groep en wensen."
   ctaButton="Vraag vrijblijvend advies"
 >
-  <section class="team-hero wavy">
-    <h1>Samen spelen. Samen beleven.</h1>
-    <p>Ontdek onze teamspellen voor bedrijven, families en vrienden.</p>
+  <section class="team-hero-banner" aria-label="Teamspellen">
+    <img src="/img/teamspellen-banner.png" alt="Teamspellen: ontdek onze teamspellen voor vrienden, families en collega’s." />
   </section>
 
   <div class="filters">
     <button class="pill on" data-f="all"><span aria-hidden="true">≡</span> Alle spellen</button>
-    <button class="pill" data-f="10-30"><span aria-hidden="true">♣</span> 10–30 personen</button>
-    <button class="pill" data-f="30-100"><span aria-hidden="true">♣</span> 30–100 personen</button>
+    <button class="pill" data-f="10-30"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" /><path d="M5 21a7 7 0 0 1 14 0z" /></svg> 10–30 personen</button>
+    <button class="pill" data-f="30+"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" /><path d="M5 21a7 7 0 0 1 14 0z" /></svg> 30+ personen</button>
   </div>
 
   <div id="lijst" class="team-list">
@@ -28,11 +28,11 @@ const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
         <div class="rain-weather" aria-hidden="true">☂</div>
         <div class="rain-copy">
           <h2>Regen? Geen spelbreker!</h2>
-          <p>Ook bij slecht weer kunnen jullie gewoon spelen!</p>
+          <p>Ook bij slecht weer kunnen we gewoon spelen.</p>
         </div>
         <div class="rain-options">
-          <span><b>♣</b> 10–30 personen:<strong>Pubgames</strong></span>
-          <span><b>♣</b> 30–100 personen:<strong>FunBox Battle</strong></span>
+          <span class="rain-option-pubgames"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" /><path d="M5 21a7 7 0 0 1 14 0z" /></svg> 10–30 personen:<strong>Pubgames</strong></span>
+          <span class="rain-option-funbox"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" /><path d="M5 21a7 7 0 0 1 14 0z" /></svg> 30–100 personen:<strong>FunBox Battle</strong></span>
         </div>
       </aside>
     ) : (
@@ -42,15 +42,28 @@ const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
           <h2>{s.naam}</h2>
           <p>{s.tekst}</p>
           <p class="meta">
-            <span class="who"><b aria-hidden="true">♣</b> {s.min}–{s.max} personen</span>
+            <span class="who"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" /><path d="M5 21a7 7 0 0 1 14 0z" /></svg> {s.personLabel || (s.min + '–' + s.max)} personen</span>
             <span class="time"><b aria-hidden="true">◷</b> {s.duur}</span>
+            <span class="price">{s.prijs}</span>
           </p>
           <a class="button ghost" href={s.href}>Bekijk brochure</a>
         </div>
         <div class="scores">
           {s.score.map((n, i) => (
             <div>
-              <span class="score-label"><b aria-hidden="true">{i === 0 ? '⚡' : i === 1 ? '⌖' : '♣'}</b>{lbl[i]}</span>
+              <span class="score-label"><b aria-hidden="true">{i === 0 ? '⚡' : i === 1 ? (
+                <svg class="puzzle-icon" viewBox="0 0 24 24">
+                  <g transform="rotate(12 12 12)">
+                    <path d="M5 5h5c0 3.5 4 3.5 4 0h5v5c3.5 0 3.5 4 0 4v5h-5c0-3.5-4-3.5-4 0H5v-5c-3.5 0-3.5-4 0-4z" />
+                  </g>
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24">
+                  <circle cx="8" cy="7" r="2.5" />
+                  <circle cx="16" cy="7" r="2.5" />
+                  <path d="M2.5 19a5.5 5.5 0 0 1 11 0m-3 0a5.5 5.5 0 0 1 11 0" />
+                </svg>
+              )}</b>{lbl[i]}</span>
               <span class="blocks">{[1,2,3,4,5].map((k) => <i class={k <= n ? 'f' : ''}></i>)}</span>
             </div>
           ))}
@@ -59,17 +72,47 @@ const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
     ))}
   </div>
 
+  <section class="cta-image-band" aria-label="Klaar voor een avontuur?">
+    <div class="cta-image-art">
+      <img src="/img/klaar-voor-een-avontuur.png" alt="Klaar voor een avontuur? Vraag vrijblijvend naar de mogelijkheden en ontdek welk spel bij jullie past." />
+      <a class="cta-image-contact" href="/hazel-games/contact/" aria-label="Neem contact met ons op"></a>
+    </div>
+  </section>
+
   <script is:inline>
     const btns = document.querySelectorAll('.filters .pill');
+    const list = document.getElementById('lijst');
+    const rain = list.querySelector('.rain');
+    const originalChildren = Array.from(list.children);
+    const largeGroupOrder = ['roadtrip-speurtocht', 'funbox-battle', 'moordspel'];
     function apply(f) {
       btns.forEach((b) => b.classList.toggle('on', b.dataset.f === f));
-      const [lo, hi] = f === 'all' ? [0, 999] : f.split('-').map(Number);
+      const [lo, hi] = f === 'all' ? [0, 999] : f === '30+' ? [30, 999] : f.split('-').map(Number);
       document.querySelectorAll('.spel').forEach((el) => {
-        el.hidden = !(+el.dataset.min <= hi && +el.dataset.max >= lo);
+        const inRange = +el.dataset.min <= hi && +el.dataset.max >= lo;
+        const isFunBoxInSmallGroupFilter = f === '10-30' && el.id === 'funbox-battle';
+        const isOutsideLargeGroupFilter = f === '30+' && !['funbox-battle', 'moordspel', 'roadtrip-speurtocht'].includes(el.id);
+        el.hidden = !inRange || isFunBoxInSmallGroupFilter || isOutsideLargeGroupFilter;
       });
+      document.querySelectorAll('.rain-option-pubgames').forEach((el) => {
+        el.hidden = f === '30+';
+      });
+      document.querySelectorAll('.rain-option-funbox').forEach((el) => {
+        el.hidden = f === '10-30';
+      });
+      if (f === '30+') {
+        const orderedActivities = largeGroupOrder
+          .map((id) => originalChildren.find((el) => el.id === id))
+          .filter(Boolean);
+        [...orderedActivities, ...originalChildren.filter((el) => !orderedActivities.includes(el))]
+          .forEach((el) => list.appendChild(el));
+      } else {
+        originalChildren.forEach((el) => list.appendChild(el));
+      }
+      if (rain) rain.hidden = f === '30+';
     }
     btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f)));
     const h = location.hash.slice(1);
-    if (h === '10-30' || h === '30-100') apply(h);
+    if (h === '10-30' || h === '30+' || h === '30-100') apply(h);
   </script>
 </Base>
