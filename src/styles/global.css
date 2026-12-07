@@ -121,7 +121,15 @@ nav a { text-decoration: none; font-weight: 600; font-size: 1.1rem; color: var(-
 .intro-band .pics img:last-child { transform: rotate(3deg) translateY(1.5rem); }
 .intro-band p { font-size: 1.15rem; }
 .hub-intro { grid-template-columns: 1fr 1fr; margin: 0 0 2rem; }
-.hub-intro .pics { order: 0; }
+.hub-intro .pics {
+  order: 0; position: relative; display: grid; grid-template-columns: 1fr; place-items: center;
+  min-height: 23rem;
+}
+.hub-intro .pics img {
+  width: min(100%, 21rem); height: auto; aspect-ratio: auto; border: 0;
+  border-radius: var(--radius); transform: none;
+}
+.hub-intro-art .pics img { aspect-ratio: 2048 / 1770; object-fit: cover; object-position: center; }
 
 .quotebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); background: var(--soft); border-radius: var(--radius); margin: 2rem 0; }
 .quotebar figure { margin: 0; padding: 1.5rem; border-right: 2px solid #ffffff; }
@@ -140,7 +148,7 @@ nav a { text-decoration: none; font-weight: 600; font-size: 1.1rem; color: var(-
 .home-trust-grid strong { color: var(--primary); font-size: 1.35rem; margin: .25rem 0; }
 .home-trust-grid small { max-width: 220px; color: var(--ink); line-height: 1.35; }
 .trust-icon { color: var(--accent); font-size: 2.1rem; line-height: 1; font-weight: 700; }
-.trust-vvkr { border-top: .12em solid var(--accent); border-right: .12em solid var(--accent); width: 42px; height: 42px; font-size: 0; transform: skewY(-25deg); }
+.trust-icon svg { width: 2.1rem; height: 2.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .cta-band {
   position: relative; text-align: center; padding: 3rem 1.25rem 7rem; margin-top: 2rem;
@@ -716,7 +724,9 @@ body.spot .formcard a { color: var(--green-ink); }
   .sustain-card > img { height: 150px; }
   .hub-cards, .hub-intro, .home-trust-grid { grid-template-columns: 1fr; }
   .bigcard { min-height: 300px; }
-  .hub-intro .pics { grid-template-columns: 1fr 1fr; }
+  .hub-intro .pics { grid-template-columns: 1fr; }
+  .hub-intro-first > div:not(.pics) { order: 0; }
+  .hub-intro-first .pics { order: 1; }
   .quotebar { grid-template-columns: 1fr; }
   .quotebar figure { border-right: 0; border-bottom: 2px solid #fff; }
 }
