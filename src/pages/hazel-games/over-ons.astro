@@ -2,79 +2,54 @@
 import Base from '../../layouts/Base.astro';
 const p = '/img/ardillawoods/';
 const team = [
-  ['Debbie', 'Oprichter & spelmaker', 'debbie.jpg', 'Bedenkt de spellen, regelt de afspraken én zorgt voor een gezellige sfeer.'],
-  ['Sanne', 'Rechterhand op kantoor', 'sanne.png', 'Werkt iedere week een dag mee en helpt met alles wat bij het verzorgen van spelletjes komt kijken.'],
-  ['Joppe', 'Reisleider', 'joppe.png', 'Gaat zo nu en dan mee als reisleider bij Spot de Eekhoorn en maakt zo ook het avontuur extra leuk!'],
-  ['Simone', 'Reisleider', 'simone.png', 'Gaat ook regelmatig mee als reisleider bij Spot de Eekhoorn en kent het team daardoor al goed.'],
+  ['Debbie', 'Oprichter en Spel-architect', 'debbie.jpg', 'Als onderdeel van haar studie heeft Debbie in 2021 Hazel Games opgericht. Wat begon als een schoolproject groeide al snel uit tot een serieus bedrijf met een breed aanbod van teamspellen en spelreizen. Samen met de mensen om haar heen verzorgt Debbie alle spellen en blijft ze nieuwe spellen ontwikkelen.'],
+  ['Sanne', 'Tech talent en Puzzelfabriek', 'sanne.jpg', 'Op structurele én vrijwillige basis werkt Sanne 1 dag in de week mee aan Hazel Games. Met een wiskunde opleiding in the pocket is Sanne een echt Tech Talent. Van de website tot het CRM systeem, Sanne fixt het wel. Daarnaast kan je Sanne ook tegenkomen als enthousiaste spelleider of reisleider. En de puzzels van Hazel Games? Dikke kans dat Sanne die heeft bedacht!'],
+  ['Joppe', 'Connectie Kampioen', 'joppe.png', 'Ook Joppe heeft een tijdje als structurele vrijwilliger bij Hazel Games gewerkt. Tegenwoordig is dat helaas niet meer te combineren met zijn werk als festival bouwer. Gelukkig is hij wel nog steeds erg betrokken bij alle gekke Hazel Games avonturen. Ook Joppe kan je als spelleider of reisleider tegenkomen. Zijn andere specialiteit: netwerken en connecties leggen voor Hazel Games.'],
+  ['Simone', 'Idee Fee', 'simone.jpg', 'En tot slot, Simone! Simone denkt al vanaf de start van Hazel Games graag mee over gave nieuwe ideeën. Voor een goede brainstorm of scherpe feedback moet je bij haar zijn. Of het nu gaat om spellen of marketing, Simone zit vol ideeën. In 2026 heeft ze daarnaast haar debuut gemaakt als reisleider.'],
 ];
 const tijd = [
-  ['2021', 'Oprichting Ardilla Woods', 'Start van de teamspellen.'],
-  ['2023', 'Oprichting Spot de Eekhoorn', 'Spelreizen gebaseerd op Wie is de Mol?'],
-  ['2026', 'Van Ardilla Woods naar Hazel Games', 'Een nieuwe, passende naam!'],
+  ['2021', 'Oprichting Ardilla Woods', 'Start van de teamspellen.', '/img/tijdlijn-2021-kvk.jpg'],
+  ['2023', 'Oprichting Spot de Eekhoorn', 'Spelreizen gebaseerd op Wie is de Mol?', '/img/tijdlijn-2023-groepsfoto.png'],
+  ['2027', 'Ardilla Woods wordt Hazel Games', 'Tijd voor een nieuwe naam!', '/img/tijdlijn-2027-ardilla-woods.jpg'],
 ];
 ---
 
 <Base title="Over ons – Hazel Games" description="Het verhaal achter Hazel Games." brand="ardilla" cta={false}>
-  <section class="about-hero wavy">
-    <div class="about-hero-copy">
-      <h1>Over ons</h1>
-      <p>Het verhaal achter<br />Hazel Games.</p>
-    </div>
-    <img src={p + 'dsc-0267.jpg'} alt="Team tijdens een Hazel Games activiteit" />
+  <section class="hub-hero" aria-label="Over ons">
+    <img class="hub-banner" src="/img/over-ons-banner.png" alt="Over ons — Het verhaal achter Hazel Games." />
   </section>
 
-  <section class="about-story">
-    <div class="about-story-copy">
-      <h2>Een passie voor spelletjes die een beetje uit de hand liep…</h2>
-      <p>In 2021 richtte Debbie het bedrijf op dat inmiddels Hazel Games heet. Want waarom zouden we alleen spelletjes spelen als we ze ook zelf kunnen bedenken en maken?</p>
-      <p>We houden van uitdagende teamspellen en zien graag hoe samen spelen zorgt voor samenwerking, ontspanning en een onvergetelijk gevoel.</p>
-    </div>
-    <div class="about-timeline" aria-label="Geschiedenis">
-      {tijd.map(([year, title, text], index) => (
-        <div class:list={['timeline-step', { last: index === tijd.length - 1 }]}>
-          <b>{year}</b>
-          <span><strong>{title}</strong><small>{text}</small></span>
-        </div>
-      ))}
-    </div>
+  <section class="about-timeline" aria-label="Geschiedenis">
+    {tijd.map(([year, title, text, image], index) => (
+      <div class:list={['timeline-step', { last: index === tijd.length - 1 }]}>
+        <img src={image} alt="" loading="lazy" />
+        <b>{year}</b>
+        <span><strong>{title}</strong><small>{text}</small></span>
+      </div>
+    ))}
   </section>
 
   <section class="about-team">
-    <h2>Samen maken we de leukste spellen</h2>
-    <p>Hazel Games is vooral Debbie's avontuur, ondersteund door vrienden en familie.</p>
-    <div class="team-mates">
-      {team.map(([n, r, f, d]) => (
-        <article class="mate">
-          <img src={p + f} alt={n} loading="lazy" />
+    <div class="about-bios">
+      {team.map(([name, role, image, description], index) => (
+        <article class:list={['intro-band', 'hub-intro', 'about-bio', { 'about-bio-reverse': index % 2 === 1, 'about-bio-simone': name === 'Simone' }]}>
+          <div class="pics">
+            <img src={p + image} alt={name} loading="lazy" />
+          </div>
           <div>
-            <h3>{n}</h3>
-            <span class="mate-role">{r}</span>
-            <p>{d}</p>
+            <h2>{name}</h2>
+            <p class="about-bio-role">{role}</p>
+            <p>{description}</p>
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <section class="about-gallery" aria-label="Teammomenten">
-    {[
-      ['dsc-0395.jpg', 'Samenwerken'],
-      ['dsc-0461.jpg', 'Beleven'],
-      ['img-20220415-wa0212.jpg', 'Samen plezier maken'],
-    ].map(([f, label]) => (
-      <figure>
-        <img src={p + f} alt={label} loading="lazy" />
-      </figure>
-    ))}
-  </section>
-
-  <section class="about-final">
-    <div>
-      <h2>Verbinding door te spelen</h2>
-      <p>Wij houden van avontuur, gezelligheid, een gezonde dosis competitie en vooral heel veel plezier. En voor ons is het allerleukste om te zien dat mensen met één van onze spellen net zo hard genieten als wij!</p>
-    </div>
-    <div class="about-squirrel" aria-hidden="true">
-      <span>🐿</span>
+  <section class="cta-image-band" aria-label="Klaar voor een avontuur?">
+    <div class="cta-image-art">
+      <img src="/img/klaar-voor-een-avontuur.png" alt="Klaar voor een avontuur? Vraag vrijblijvend naar de mogelijkheden en ontdek welk spel bij jullie past." />
+      <a class="cta-image-contact" href="/hazel-games/contact/" aria-label="Neem contact met ons op"></a>
     </div>
   </section>
 </Base>
