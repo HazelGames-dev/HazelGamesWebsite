@@ -41,6 +41,7 @@ const path = Astro.url.pathname;
 const spotPageClass =
   path === '/spot-de-eekhoorn/dag/' ? 'spot spot-day-page'
     : path === '/spot-de-eekhoorn/weekend/' ? 'spot spot-weekend-page'
+      : path === '/spot-de-eekhoorn/reis-agenda/' ? 'spot spot-reis-agenda-page'
       : 'spot';
 const section = (href) => {
   if (href === '/hazel-games/') return path.startsWith('/hazel-games/') && !/over-ons|contact/.test(path);

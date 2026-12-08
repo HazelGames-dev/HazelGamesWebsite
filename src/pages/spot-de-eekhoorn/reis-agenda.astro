@@ -4,26 +4,33 @@ const reizen = [
   {
     titel: 'Frankrijk',
     datum: '27 april t/m 2 mei 2027',
-    regels: ['Een reis met onbekenden', 'Frankrijk', '8-12 kandidaten'],
-    foto: '/img/spotdeeekhoorn/20240727-120016.jpg',
+    regels: ['Een reis met onbekenden', '27 april t/m 2 mei 2027', '9-12 kandidaten'],
+    foto: '/img/spotdeeekhoorn/reisagenda-groepsfoto.jpg',
     link: '/spot-de-eekhoorn/frankrijk/',
+  },
+  {
+    titel: 'Frankrijk',
+    regels: ['Exclusief voor Hajraa-leden!', '24 t/m 29 juli 2027', '9-12 kandidaten'],
+    foto: '/img/spotdeeekhoorn/reisagenda-hajraa.jpg',
+    link: '/spot-de-eekhoorn/frankrijk/',
+    fotoRechts: true,
   },
   {
     titel: 'Zuid-Afrika',
     datum: '12 t/m 23 augustus 2027',
-    regels: ['Spot de Eekhoorn x Budget Safari', 'Zuid-Afrika !', '8-12 kandidaten'],
-    link: '/spot-de-eekhoorn/zuid-afrika/',
-    foto: '/img/spotdeeekhoorn/20240727-120016.jpg',
+    regels: ['In samenwerking met Budget Safari', 'Een reis met onbekenden', '12 t/m 23 augustus 2027', '8-12 kandidaten'],
+    link: 'https://www.budget-safari.nl/wie-is-de-mol-s23-spellen-groepsreis/',
+    foto: '/img/spotdeeekhoorn/reisagenda-zuid-afrika.jpg',
   },
 ];
 ---
 
-<Base title="Reisagenda – Spot de Eekhoorn" description="De komende Spot de Eekhoorn reizen." brand="spot" heroTitle="Reisagenda" heroSub="Ga op avontuur met onbekenden. Wie weet de eekhoorn te ontmaskeren?">
+<Base title="Reisagenda – Spot de Eekhoorn" description="De komende Spot de Eekhoorn reizen." brand="spot" heroTitle="Spot de Eekhoorn" heroSub="Ga op avontuur met onbekenden." heroPhoto="/img/spotdeeekhoorn/reisagenda-banner.jpg">
   <section class="agenda-trips">
-    <h2>Komende reizen</h2>
+    <h2>Reisagenda</h2>
     {
       reizen.map((r) => (
-        <article class="agenda-trip">
+        <article class:list={['agenda-trip', r.fotoRechts && 'agenda-trip-reverse']}>
           <img src={r.foto} alt={r.titel} loading="lazy" />
           <div class="agenda-trip-copy">
             <h3>{r.titel}</h3>
@@ -34,7 +41,7 @@ const reizen = [
             </ul>
             {r.link
               ? <a class="button" href={r.link}>Meer informatie <b aria-hidden="true">→</b></a>
-              : <a class="button" href="/spot-de-eekhoorn/interesse/">Meer informatie <b aria-hidden="true">→</b></a>}
+              : <a class="button" href="/spot-de-eekhoorn/interesse/" target="_self">Meer informatie <b aria-hidden="true">→</b></a>}
           </div>
         </article>
       ))
@@ -43,14 +50,12 @@ const reizen = [
 
   <div class="agenda-actions">
     <section class="agenda-action">
-      <span class="agenda-action-icon" aria-hidden="true">◇</span>
-      <p><strong>Staat jouw volgorde avontuur er nog niet bij?</strong><small>Lijkt het je leuk om in de toekomst mee te gaan? Vul het interesseformulier in op de interesselijst.</small></p>
-      <a class="button" href="/spot-de-eekhoorn/interesse/">Interesselijst <b aria-hidden="true">→</b></a>
+      <p><strong>Staat jouw volgende avontuur er nog niet bij?</strong><small>Blijf op de hoogte van nieuwe reis-updates via de interesselijst!</small></p>
+      <a class="button" href="/spot-de-eekhoorn/interesse/" target="_self">Interesselijst <b aria-hidden="true">→</b></a>
     </section>
     <section class="agenda-action">
-      <span class="agenda-action-icon" aria-hidden="true">♣</span>
       <p><strong>Heb je zelf een groep om mee op pad te gaan?</strong></p>
-      <a class="button" href="/hazel-games/contact/">Contact <b aria-hidden="true">→</b></a>
+      <a class="button" href="/hazel-games/contact/" target="_self">Contact <b aria-hidden="true">→</b></a>
     </section>
   </div>
 </Base>
