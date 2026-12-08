@@ -23,13 +23,7 @@ const isSpot = brand === 'spot';
 
 const menu = [
   { label: 'Teamspellen', href: '/hazel-games/' },
-  { label: 'Wie is de Eekhoorn?', href: '/spot-de-eekhoorn/', items: [
-    ['Dag', '/spot-de-eekhoorn/dag/'],
-    ['Weekend', '/spot-de-eekhoorn/weekend/'],
-    ['Reisagenda', '/spot-de-eekhoorn/reis-agenda/'],
-    ['Wall of Fame', '/spot-de-eekhoorn/wall-of-fame/'],
-    ['Interesselijst', '/spot-de-eekhoorn/interesse/'],
-  ]},
+  { label: 'Wie is de Eekhoorn?', href: '/spot-de-eekhoorn/' },
   { label: 'Over ons', href: '/hazel-games/over-ons/' },
   { label: 'Contact', href: '/hazel-games/contact/' },
 ];
@@ -122,7 +116,7 @@ const socials = [
     </footer>
     <script is:inline>
       document.querySelectorAll('a').forEach((link) => {
-        if (!link.closest('.site-header nav') && !link.closest('.hub-cards') && !link.closest('.brand, .footer-logo, .cta-image-contact')) {
+        if (link.target !== '_self' && !link.closest('.site-header nav') && !link.closest('.hub-cards, .sp-card, .sp-story, .wall-of-fame-banner') && !link.closest('.brand, .footer-logo, .cta-image-contact')) {
           link.target = '_blank';
           link.relList.add('noopener');
         }

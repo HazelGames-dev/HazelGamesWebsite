@@ -1,16 +1,17 @@
 ---
 const { title = '', sub = '', photo = '', home = false } = Astro.props;
 const bg = photo || '/img/spotdeeekhoorn/20240727-120016.jpg';
-const Tag = home ? 'h1' : 'div';
 ---
 
 <section class="spot-hero">
   <div class="spot-hero-text">
-    <Tag class="spot-wordmark">
-      <img src="/img/spotdeeekhoorn/met-groene-achtergrond.png" alt="" width="96" height="96" />
-      <span>SPOT DE<br /><b>EEKHOORN</b></span>
-    </Tag>
-    {title && !home && <h1 class="brush">{title}</h1>}
+    {title && !home && (
+      <h1 class="brush">
+        {title.includes('Eekhoorn') ? (
+          <>{title.split('Eekhoorn')[0]}<b>Eekhoorn</b>{title.split('Eekhoorn').slice(1).join('Eekhoorn')}</>
+        ) : title}
+      </h1>
+    )}
     {sub && <p>{sub}</p>}
   </div>
   <div class="spot-hero-photo"><img src={bg} alt="" /></div>

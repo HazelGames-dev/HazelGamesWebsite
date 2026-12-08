@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 const p = '/img/spotdeeekhoorn/';
 const reacties = [
+  ['Het finetunen vooraf was erg prettig. Zo was het spel goed toegespitst op de deelnemers en de ruimtes die er waren. Een top dag!', 'Wil'],
   ['Het spel voelde veel echter en serieuzer dan ik had verwacht. De reis was vlekkeloos georganiseerd, echt heel indrukwekkend.', 'Casper'],
   ['Briljant! Zowel het spel, de accomodaties en de organisatie waren ver boven verwachting. Eén van mijn beste vakanties ooit.', 'Jaap'],
-  ['Een reis die alle verwachtingen overtrof. Het zat heel goed in elkaar, ook het afvallersspel. Super tof dat alles al geregeld en gepland was.', 'Anoniem'],
 ];
 ---
 
@@ -14,39 +14,38 @@ const reacties = [
   brand="spot"
   heroTitle="Spot de Eekhoorn"
   heroSub="Spellen gebaseerd op het tv-programma Wie is de Mol?"
-  heroPhoto="/img/spotdeeekhoorn/20240727-120016.jpg"
+  heroPhoto="/img/spotdeeekhoorn/homepage-sde.jpg"
 >
   <div class="sp-cards spot-home-cards">
-    <a class="sp-card" href="/spot-de-eekhoorn/dag/">
+    <a class="sp-card" href="/spot-de-eekhoorn/dag/" target="_self">
       <div class="photo">
-        <img src={p + '20240805-213403.jpg'} alt="Deelnemers tijdens een dagprogramma" loading="lazy" />
-        <h2>Dag</h2>
+        <img src={p + 'sde-dag.jpg'} alt="Deelnemers tijdens een dagprogramma" loading="lazy" />
+        <h2>Dag(deel)</h2>
       </div>
       <div class="body">
-        <p>Een complete spelervaring in één dag. Ideaal voor vriendengroepen, families of collega's die houden van avontuur en teamwork.</p>
-        <span class="button">Bekijk brochure <b aria-hidden="true">→</b></span>
+        <p>Een complete spelervaring voor jouw collega's, vrienden of familie.</p>
+        <span class="button">Meer informatie <b aria-hidden="true">→</b></span>
       </div>
     </a>
-    <a class="sp-card" href="/spot-de-eekhoorn/weekend/">
+    <a class="sp-card" href="/spot-de-eekhoorn/weekend/" target="_self">
       <div class="photo">
-        <img src={p + 'finale-diner.jpg'} alt="Deelnemers tijdens een weekendprogramma" loading="lazy" />
+        <img class="weekend-image" src={p + 'joker.jpg'} alt="Een deelnemer tijdens het weekendprogramma" loading="lazy" />
         <h2>Weekend</h2>
       </div>
       <div class="body">
-        <p>Ga nog een stap verder met een meerdaagse spelervaring vol verrassing, nieuwe opdrachten en natuurlijk… meer tijd om te speuren!</p>
-        <span class="button">Bekijk brochure <b aria-hidden="true">→</b></span>
+        <p>Een meerdaagse spelervaring voor jouw collega's, vrienden of familie.</p>
+        <span class="button">Meer informatie <b aria-hidden="true">→</b></span>
       </div>
     </a>
-  </div>
-
-  <div class="spot-links">
-    <a class="sp-link" href="/spot-de-eekhoorn/reis-agenda/">
-      <span class="link-icon" aria-hidden="true">▦</span>
-      <span><strong>Reisagenda</strong><small>Bekijk de geplande spellen en vind een datum die past.</small></span>
-    </a>
-    <a class="sp-link fame" href="/spot-de-eekhoorn/wall-of-fame/">
-      <span class="link-icon" aria-hidden="true">♛</span>
-      <span><strong>Wall of Fame</strong><small>Ontdek welke teams de eekhoorn al wisten te ontmaskeren!</small></span>
+    <a class="sp-card" href="/spot-de-eekhoorn/reis-agenda/" target="_self">
+      <div class="photo">
+        <img class="langer-image" src={p + 'langer.jpg'} alt="Deelnemers tijdens een langere Spot de Eekhoorn reis" loading="lazy" />
+        <h2>Langer!</h2>
+      </div>
+      <div class="body">
+        <p>Schrijf je individueel in voor een avontuur in het buitenland.</p>
+        <span class="button">Ga naar de Reisagenda <b aria-hidden="true">→</b></span>
+      </div>
     </a>
   </div>
 
@@ -65,20 +64,25 @@ const reacties = [
 
   <div class="sp-stories">
     <a class="sp-story" href="/spot-de-eekhoorn/reisverhaal/nuria/">
-      <img src={p + '20240809-123742.jpg'} alt="Nuria tijdens het eekhoornavontuur" loading="lazy" />
+      <img src={p + 'nuria.jpg'} alt="Nuria tijdens het eekhoornavontuur" loading="lazy" />
       <div>
-        <h3>Reisverhaal</h3>
-        <p>Lees het verhaal van Nuria</p>
+        <h3>Reisverhaal van Nuria</h3>
+        <p>Verliezend finalist Editie 2</p>
         <span>Lees haar verhaal <b aria-hidden="true">→</b></span>
       </div>
     </a>
     <a class="sp-story" href="/spot-de-eekhoorn/reisverhaal/joppe/">
-      <img src={p + 'whatsapp-image-2026-08-21-at-10.10.56.jpg'} alt="Joppe tijdens het eekhoornavontuur" loading="lazy" />
+      <img src={p + 'joppe-reisverhaal.jpg'} alt="Joppe tijdens het eekhoornavontuur" loading="lazy" />
       <div>
-        <h3>Reisverhaal</h3>
-        <p>Ontdek hoe het avontuur van Joppe verliep</p>
+        <h3>Reisverhaal van Joppe</h3>
+        <p>3e afvaller Editie 1<br />Spelleider Edities 5 en 7</p>
         <span>Lees zijn verhaal <b aria-hidden="true">→</b></span>
       </div>
     </a>
   </div>
+
+  <a class="wall-of-fame-banner" href="/spot-de-eekhoorn/wall-of-fame/" target="_self">
+    <strong>Of neem een kijkje in ons Eekhoorn Archief!</strong>
+    <span aria-hidden="true">→</span>
+  </a>
 </Base>
