@@ -250,7 +250,7 @@ body.spot .button { color: #fff; }
   background: radial-gradient(ellipse 60% 100% at 25% 100%, #7cc23a 99%, transparent 100%), radial-gradient(ellipse 60% 100% at 80% 100%, #7cc23a 99%, transparent 100%);
 }
 .spot-hero-text { padding: 2rem 2rem 4rem 3rem; position: relative; z-index: 1; }
-.spot-hero p { font-size: 1.25rem; margin: 0; max-width: 32ch; }
+.spot-hero p { font-size: 1.25rem; margin: 2.5rem 0 0; max-width: 32ch; }
 .spot-hero h1.brush {
   display: block; background: none; padding: 0;
   font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 0 0 .5rem; transform: rotate(-1.5deg);
@@ -340,6 +340,10 @@ body.spot .wall-of-fame-banner { color: #fff; }
 .wall-of-fame-banner span { color: var(--accent); font-size: 1.5rem; font-weight: 700; }
 .wall-of-fame-banner:hover { transform: translateY(-3px); }
 .spot-main .wall-of-fame-banner { margin-top: 4rem; margin-bottom: .5rem; }
+.spot-main .trip-price-banner { width: 100%; max-width: 900px; margin: 2rem auto 1.5rem; cursor: default; }
+.spot-main .trip-price-banner:hover { transform: none; }
+.trip-price-banner strong { line-height: 1.2; }
+.trip-price-banner small { font-size: .58em; font-weight: 500; }
 .spot-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; margin-bottom: 1.25rem; }
 .sp-link {
   display: flex; align-items: center; justify-content: center; gap: .7rem; background: #f8f3d7; border-radius: 14px; min-height: 90px; padding: .75rem 1.1rem;
@@ -482,6 +486,7 @@ body.spot .sp-story h3 { margin: 0 0 .15rem; color: var(--green-ink); font-size:
 .trip-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 1rem 0 .8rem; }
 .trip-facts article { display: grid; grid-template-columns: 44px 1fr; align-items: center; min-height: 82px; padding: .55rem .75rem; background: var(--cream); border-radius: 14px; color: #1f3324; }
 .trip-facts article > span { display: grid; place-items: center; width: 38px; height: 38px; color: var(--green-ink); border: 2px solid var(--green-ink); border-radius: 50%; font-size: 1.15rem; font-weight: 700; }
+.trip-facts article > span svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
 .trip-facts article div { display: grid; }
 .trip-facts strong { color: var(--green-ink); font-size: .92rem; line-height: 1.1; }
 .trip-facts small { font-size: .68rem; line-height: 1.25; }
