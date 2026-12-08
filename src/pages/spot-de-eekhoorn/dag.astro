@@ -3,22 +3,16 @@ import Base from '../../layouts/Base.astro';
 const p = '/img/spotdeeekhoorn/';
 ---
 
-<Base title="Dag – Spot de Eekhoorn" description="Een Wie is de Mol?-ervaring van 1 of 2 dagdelen voor jouw groep." brand="spot" heroTitle="Dag" heroSub="Een complete spelervaring in één dag.">
+<Base title="Dag – Spot de Eekhoorn" description="Een Wie is de Mol?-ervaring van 1 of 2 dagdelen voor jouw groep." brand="spot" heroTitle="Spot de Eekhoorn" heroSub="Een complete spelervaring in 1 of 2 dagdelen." heroPhoto="/img/spotdeeekhoorn/dag-banner.jpg">
 
-  <p class="label">1 of 2 dagdelen</p>
-  <section class="split">
-    <p>
-      Nodig je eigen groep uit en beleef samen een compleet verzorgde 'Wie is de Mol?'-ervaring. Of je nu met
-      vrienden, familie of collega's wilt spelen: iedereen kan meedoen!
-    </p>
-    <img src={p + 'img20261020131040.jpg'} alt="Spot de Eekhoorn dag" />
-  </section>
-
-  <h2>Hoe werkt het?</h2>
-  <div class="split">
+  <section class="intro-band hub-intro hub-intro-first spot-intro spot-intro-how-it-works">
+    <div class="pics">
+      <img src={p + 'hoe-werkt-het.jpg'} alt="Deelnemer bij een buitenactiviteit" loading="lazy" />
+    </div>
     <div>
+      <h2>Hoe werkt het?</h2>
       <h3>Jullie</h3>
-      <p>Jullie regelen een locatie en het eten en drinken.</p>
+      <p>Jullie regelen een locatie naar keuze en iets te eten/drinken voor tussendoor.</p>
       <h3>Wij</h3>
       <p>Wij regelen het spelprogramma:</p>
       <ul>
@@ -29,31 +23,41 @@ const p = '/img/spotdeeekhoorn/';
         <li>Prijsje voor de winnaar</li>
       </ul>
     </div>
-    <img src={p + 'spotdeeekhoorn-joker.jpg'} alt="Joker" loading="lazy" />
-  </div>
+  </section>
 
-  <div class="split">
+  <section class="intro-band hub-intro hub-intro-art spot-intro">
     <div>
       <h2>Het programma</h2>
-      <p>Het programma bestaat voornamelijk uit spellen. Denk bijvoorbeeld aan:</p>
+      <p>Het programma bestaat uit diverse spellen. Denk bijvoorbeeld aan:</p>
       <ul>
         <li>Puzzels</li>
-        <li>Sportieve spellen</li>
+        <li>Plattegrond spellen</li>
         <li>Mindgames</li>
         <li>Communicatieve spellen</li>
+        <li>Grappige challenges</li>
       </ul>
       <p>Jullie kunnen zelf voorkeuren aangeven. Wij maken de spellen graag op maat voor jullie groep en locatie.</p>
     </div>
-    <img src={p + 'img-20240805-wa0005.jpg'} alt="Spelprogramma" loading="lazy" />
-  </div>
+    <div class="pics">
+      <img src={p + 'portofoon.jpg'} alt="Deelnemers gebruiken een portofoon en plattegrond" loading="lazy" />
+    </div>
+  </section>
 
-  <div class="split">
+  <section class="intro-band hub-intro hub-intro-first spot-intro">
+    <div class="pics">
+      <img src={p + 'executie.jpg'} alt="Deelnemers tijdens een executie" loading="lazy" />
+    </div>
     <div>
       <h2>Test en executie</h2>
       <p>
         We sluiten het programma af met een test en executie. Net als op tv krijgt iedereen zijn scherm te zien.
         Daarna komen de finalisten naar voren en maakt de eekhoorn zichzelf bekend.
       </p>
+    </div>
+  </section>
+
+  <section class="intro-band hub-intro hub-intro-art spot-intro spot-intro-win">
+    <div>
       <h2>Hoe win je het spel?</h2>
       <p>De kandidaat die de test het beste maakt, wint het spel.</p>
       <p>Tenzij... de eekhoorn wint. De eekhoorn wint als:</p>
@@ -63,14 +67,10 @@ const p = '/img/spotdeeekhoorn/';
       </ul>
       <p>Voor de winnaar regelen wij een klein prijsje.</p>
     </div>
-    <img src={p + 'img-9544.jpg'} alt="Test en executie" loading="lazy" />
-  </div>
+    <div class="pics">
+      <img src={p + 'winnen.jpg'} alt="Een deelnemer viert een overwinning" loading="lazy" />
+    </div>
+  </section>
 
-  <h2>Praktische informatie</h2>
-  <dl class="info">
-    <dt>Aantal personen</dt><dd>7 tot 15 (andere groepsgroottes in overleg)</dd>
-    <dt>Duur</dt><dd>1 dagdeel (1 blok van 2 tot 3 uur) of 2 dagdelen (2 blokken van 2 tot 3 uur)</dd>
-    <dt>Prijs</dt><dd>1 dagdeel à €40 pp excl. reiskosten<br />2 dagdelen à €70 pp excl. reiskosten</dd>
-  </dl>
-  <p><a class="button" href="/spot-de-eekhoorn/interesse/">Interesse? Laat het ons weten</a></p>
+  <p class="spot-day-brochure"><a class="button" href="/docs/brochure-spot-de-eekhoorn-dag.pdf" target="_blank" rel="noopener noreferrer">Bekijk de brochure voor meer informatie <b aria-hidden="true">→</b></a></p>
 </Base>

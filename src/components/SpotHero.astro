@@ -7,9 +7,11 @@ const bg = photo || '/img/spotdeeekhoorn/20240727-120016.jpg';
   <div class="spot-hero-text">
     {title && !home && (
       <h1 class="brush">
-        {title.includes('Eekhoorn') ? (
-          <>{title.split('Eekhoorn')[0]}<b>Eekhoorn</b>{title.split('Eekhoorn').slice(1).join('Eekhoorn')}</>
-        ) : title}
+        <span>
+          {title.includes('Eekhoorn') ? (
+            <>{title.split('Eekhoorn')[0]}<b>Eekhoorn</b>{title.split('Eekhoorn').slice(1).join('Eekhoorn')}</>
+          ) : title}
+        </span>
       </h1>
     )}
     {sub && <p>{sub}</p>}

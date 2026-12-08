@@ -252,16 +252,57 @@ body.spot .button { color: #fff; }
 .spot-hero-text { padding: 2rem 2rem 4rem 3rem; position: relative; z-index: 1; }
 .spot-hero p { font-size: 1.25rem; margin: 0; max-width: 32ch; }
 .spot-hero h1.brush {
-  display: inline-block; background: #3e8c2d; padding: .1em .7em; border-radius: 14px 40px 14px 40px;
+  display: block; background: none; padding: 0;
   font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 0 0 .5rem; transform: rotate(-1.5deg);
 }
+.spot-hero h1.brush > span {
+  display: inline; background: #3e8c2d; padding: .1em .7em; border-radius: 14px 40px 14px 40px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 .spot-hero h1.brush b { color: var(--accent); }
+.spot-day-page .spot-hero p,
+.spot-weekend-page .spot-hero p { margin-top: 1.5rem; }
 .spot-hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 58%; }
 .spot-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .spot-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, var(--green) 0%, transparent 45%); }
 
 .spot-main { padding-top: 2rem; }
 .spot-main .split p, .spot-main li { color: #fff; }
+.spot-main .spot-intro { width: 100%; max-width: 900px; gap: 1.5rem; margin: 0 auto 1.25rem; padding: 1.25rem; background: var(--cream); color: #1f3324; box-shadow: none; }
+.spot-weekend-page .spot-intro:not(.weekend-program) { grid-template-columns: .8fr 1.2fr; }
+.spot-main .spot-intro .pics { min-height: 15rem; }
+.spot-main .spot-intro .pics img { width: 100%; transform: none; }
+.spot-main .spot-intro-how-it-works { align-items: stretch; }
+.spot-main .spot-intro-how-it-works .pics { place-items: stretch; }
+.spot-main .spot-intro-how-it-works .pics img { height: 100%; min-height: 23rem; object-fit: cover; object-position: center 55%; }
+.spot-main .spot-intro-win .pics img { transform: translateX(.5rem); }
+.spot-main .spot-intro-win { align-items: stretch; }
+.spot-main .spot-intro-win .pics { place-items: stretch; min-height: 0; }
+.spot-main .spot-intro-win .pics img { position: absolute; inset: 0; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; }
+.spot-main .spot-intro-test { align-items: stretch; }
+.spot-main .spot-intro-test .pics { place-items: stretch; min-height: 0; }
+.spot-main .spot-intro-test .pics img { position: absolute; inset: 0; height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; }
+.spot-main .weekend-text-block { align-items: stretch; }
+.spot-main .weekend-text-block .pics { place-items: stretch; }
+.spot-main .weekend-text-block .pics img { height: 100%; min-height: 23rem; aspect-ratio: auto; object-fit: cover; }
+.spot-main .weekend-text-block { grid-template-columns: 1fr 1fr; }
+.spot-main .spot-intro h2 { margin-top: 0; }
+.spot-main .spot-intro h3 { margin-bottom: 0; }
+.spot-main .spot-intro h2,
+.spot-main .spot-intro h3,
+.spot-main .spot-intro p,
+.spot-main .spot-intro li { color: #1f3324; }
+.spot-main .spot-intro p { font-size: 1rem; margin: 0; }
+.spot-main .spot-intro p.spaced-after { margin-bottom: .5rem; }
+.spot-main .spot-intro ul { margin-top: 0; }
+.spot-main .spot-intro li { margin-bottom: 0; }
+.spot-main .spot-day-brochure { text-align: center; }
+.spot-main .weekend-schedule-wrap { width: 100%; overflow: hidden; border: 1px solid #c8d8b8; border-radius: 14px; }
+.spot-main .weekend-schedule-table { width: 100%; border-collapse: collapse; color: #1f3324; font-size: .95rem; }
+.spot-main .weekend-schedule-table th,
+.spot-main .weekend-schedule-table td { padding: .5rem; border: 1px solid #c8d8b8; text-align: left; }
+.spot-main .weekend-schedule-table th { background: var(--green); color: #fff; }
+.spot-main .weekend-schedule-table tbody tr:nth-child(even) { background: #f0f5e8; }
 .sp-cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 0 0 1.5rem; }
 .spot-home-cards { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-bottom: 3rem; }
 .sp-card { position: relative; display: flex; flex-direction: column; background: var(--cream); border-radius: 18px; overflow: hidden; color: #1f3324; text-align: center; text-decoration: none; }
@@ -735,8 +776,10 @@ body.spot .footer-legal { border-top-color: #14501f55; }
   .sustain-card-reverse > div { grid-column: 1; grid-row: auto; }
   .sustain-card > img { height: 150px; }
   .hub-cards, .hub-intro, .home-trust-grid { grid-template-columns: 1fr; }
+  .spot-weekend-page .spot-intro:not(.weekend-program) { grid-template-columns: 1fr; }
   .bigcard { min-height: 300px; }
   .hub-intro .pics { grid-template-columns: 1fr; }
+  .spot-main .spot-intro-win .pics, .spot-main .spot-intro-test .pics { min-height: 23rem; }
   .hub-intro-first > div:not(.pics) { order: 0; }
   .hub-intro-first .pics { order: 1; }
   .quotebar { grid-template-columns: 1fr; }

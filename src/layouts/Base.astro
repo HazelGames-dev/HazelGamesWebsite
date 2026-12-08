@@ -38,6 +38,10 @@ const docsSpot = [
   ['Huisregels', '/docs/spot-de-eekhoorn-huisregels.pdf'],
 ];
 const path = Astro.url.pathname;
+const spotPageClass =
+  path === '/spot-de-eekhoorn/dag/' ? 'spot spot-day-page'
+    : path === '/spot-de-eekhoorn/weekend/' ? 'spot spot-weekend-page'
+      : 'spot';
 const section = (href) => {
   if (href === '/hazel-games/') return path.startsWith('/hazel-games/') && !/over-ons|contact/.test(path);
   return href !== '/' && path.startsWith(href);
@@ -60,7 +64,7 @@ const socials = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body data-brand={brand} class={isSpot ? 'spot' : 'hazel'}>
+  <body data-brand={brand} class={isSpot ? spotPageClass : 'hazel'}>
     <header class="site-header">
       <div class="header-brand">
         <a class="brand" href="/"><img src="/img/hazel-games-logo.jpg" alt="Hazel Games" width="150" height="100" /></a>
