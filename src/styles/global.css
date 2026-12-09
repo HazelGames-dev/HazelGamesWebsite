@@ -265,6 +265,7 @@ body.spot .button { color: #fff; }
 .spot-reis-agenda-page .spot-hero p { margin-top: 1.5rem; }
 .spot-hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 58%; }
 .spot-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.spot-frankrijk-page .spot-hero-photo img { object-position: center 20%; }
 .spot-reis-agenda-page .spot-hero-photo img { object-position: center calc(40% + 50px); }
 .spot-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, var(--green) 0%, transparent 45%); }
 
@@ -275,8 +276,13 @@ body.spot .button { color: #fff; }
 .spot-main .spot-intro .pics { min-height: 15rem; }
 .spot-main .spot-intro .pics img { width: 100%; transform: none; }
 .spot-main .spot-intro-how-it-works { align-items: stretch; }
-.spot-main .spot-intro-how-it-works .pics { place-items: stretch; }
-.spot-main .spot-intro-how-it-works .pics img { height: 100%; min-height: 23rem; object-fit: cover; object-position: center 55%; }
+.spot-main .spot-intro-how-it-works .pics { min-height: 0; place-items: stretch; }
+.spot-main .spot-intro-how-it-works .pics img { height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: center 55%; }
+.spot-main .practical-info { align-items: stretch; }
+.spot-main .practical-info .pics { min-height: 0; place-items: stretch; }
+.spot-main .practical-info .pics img { height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: center; }
+.practical-info .pics { order: 2; }
+.practical-info > div:not(.pics) { order: 1; }
 .spot-main .spot-intro-win .pics img { transform: translateX(.5rem); }
 .spot-main .spot-intro-win { align-items: stretch; }
 .spot-main .spot-intro-win .pics { place-items: stretch; min-height: 0; }
@@ -295,9 +301,20 @@ body.spot .button { color: #fff; }
 .spot-main .spot-intro p,
 .spot-main .spot-intro li { color: #1f3324; }
 .spot-main .spot-intro p { font-size: 1rem; margin: 0; }
+.spot-main .spot-intro-how-it-works p { margin-bottom: .75rem; }
+.spot-main .spot-intro-how-it-works p:last-child { margin-bottom: 0; }
 .spot-main .spot-intro p.spaced-after { margin-bottom: .5rem; }
 .spot-main .spot-intro ul { margin-top: 0; }
 .spot-main .spot-intro li { margin-bottom: 0; }
+.travel-timeline { max-width: 900px; margin: 2rem auto; padding: 1rem 0 1rem 2rem; display: grid; gap: 1rem; }
+.travel-timeline-item { position: relative; padding: 1.25rem 0 1.25rem 2rem; border-left: 3px solid #b78bc0; }
+.travel-timeline-item:last-child { padding-bottom: 1.25rem; }
+.travel-timeline-marker { position: absolute; top: .15rem; left: -0.75rem; width: 1.25rem; height: 1.25rem; border: 3px solid var(--cream); border-radius: 50%; background: var(--lilac); box-shadow: 0 0 0 2px var(--lilac); }
+.travel-timeline-item:last-child .travel-timeline-marker { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.travel-timeline h2 { display: inline-block; margin: 0 0 .6rem; padding: .15em .7em; border-radius: 14px 40px 14px 40px; background: #2f7a25; color: #fff; }
+.travel-timeline h3 { margin: 1rem 0 .25rem; color: #fff; }
+.travel-timeline p { margin: 0 0 .7rem; color: #fff; }
+.travel-timeline p:last-child { margin-bottom: 0; }
 .spot-main .spot-day-brochure { text-align: center; }
 .spot-main .weekend-schedule-wrap { width: 100%; overflow: hidden; border: 1px solid #c8d8b8; border-radius: 14px; }
 .spot-main .weekend-schedule-table { width: 100%; border-collapse: collapse; color: #1f3324; font-size: .95rem; }
@@ -742,6 +759,8 @@ body.spot .footer-legal { border-top-color: #14501f55; }
   .team-cta { margin-left: -1.25rem; margin-right: -1.25rem; }
   .footer-main { align-items: flex-start; }
   .contactgrid, .intro-band, .hz-hero, .spot-hero, .trip { grid-template-columns: 1fr; }
+  .spot-main .spot-intro > div:not(.pics) { order: 0; }
+  .spot-main .spot-intro > .pics { order: 1; }
   .spot-day-page .spot-main .spot-intro > div:not(.pics),
   .spot-weekend-page .spot-main .spot-intro > div:not(.pics) { order: 0; }
   .spot-day-page .spot-main .spot-intro > .pics,
@@ -749,10 +768,12 @@ body.spot .footer-legal { border-top-color: #14501f55; }
   .spot-main .spot-intro-win .pics, .spot-main .spot-intro-test .pics { min-height: 23rem; }
   .hz-hero img { border-radius: 0; }
   .spot-hero-photo { position: relative; width: 100%; height: 220px; }
+  .spot-frankrijk-page .spot-hero-photo img { object-position: center calc(15% - 50px); }
   .spot-hero-photo::before { background: linear-gradient(to bottom, var(--green) 0%, transparent 50%); }
   .spot-hero-text { padding: 1.5rem 1.25rem; }
 }
 @media (max-width: 720px) {
+  .sp-card .photo img.weekend-image { object-position: center 35%; }
   .about-timeline { grid-template-columns: 1fr; }
   .activity, .split, .formgrid { grid-template-columns: 1fr; }
   .activity:nth-child(even) .activity-media { order: 0; }
