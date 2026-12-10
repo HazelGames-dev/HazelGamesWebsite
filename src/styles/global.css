@@ -266,7 +266,9 @@ body.spot .button { color: #fff; }
 .spot-hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 58%; }
 .spot-hero-photo img { width: 100%; height: 100%; object-fit: cover; }
 .spot-frankrijk-page .spot-hero-photo img { object-position: center 20%; }
+.spot-editie-10-page .spot-hero-photo img { object-position: center bottom; }
 .spot-reis-agenda-page .spot-hero-photo img { object-position: center calc(40% + 50px); }
+.spot-interest-page .spot-hero-photo img { object-position: center calc(50% - 90px); }
 .spot-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to right, var(--green) 0%, transparent 45%); }
 
 .spot-main { padding-top: 2rem; }
@@ -278,6 +280,7 @@ body.spot .button { color: #fff; }
 .spot-main .spot-intro-how-it-works { align-items: stretch; }
 .spot-main .spot-intro-how-it-works .pics { min-height: 0; place-items: stretch; }
 .spot-main .spot-intro-how-it-works .pics img { height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: center 55%; }
+.spot-main .spot-intro-how-it-works .pics img.edition-10-welcome-image { object-position: calc(35% + 20px) center; }
 .spot-main .practical-info { align-items: stretch; }
 .spot-main .practical-info .pics { min-height: 0; place-items: stretch; }
 .spot-main .practical-info .pics img { height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; object-position: center; }
@@ -419,7 +422,7 @@ body.spot .sp-story h3 { margin: 0 0 .15rem; color: var(--green-ink); font-size:
 .agenda-trip-copy li::before,
 .agenda-trip-copy li.agenda-locationless::before { content: none; }
 .agenda-trip-copy .button { padding: .35rem 1rem; font-size: .82rem; }
-.agenda-actions { display: grid; width: calc(100% - 490px); gap: .65rem; margin: 1.1rem auto 0; }
+.agenda-actions { display: grid; width: calc(100% - 160px); gap: .65rem; margin: 1.1rem auto 0; }
 .agenda-action { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem; min-height: 75px; padding: .55rem .75rem; background: var(--cream); border-radius: 14px; color: #1f3324; }
 .agenda-action-icon { display: grid; place-items: center; width: 48px; height: 48px; color: var(--green-ink); border: 2px solid var(--green-ink); border-radius: 12px; font-size: 1.65rem; }
 .agenda-action p { display: grid; margin: 0; font-size: .78rem; line-height: 1.3; }
@@ -768,7 +771,15 @@ body.spot .footer-legal { border-top-color: #14501f55; }
   .spot-main .spot-intro-win .pics, .spot-main .spot-intro-test .pics { min-height: 23rem; }
   .hz-hero img { border-radius: 0; }
   .spot-hero-photo { position: relative; width: 100%; height: 220px; }
+  .spot-editie-10-page .spot-hero-photo { height: 260px; overflow: hidden; transform: translateY(-20px); }
   .spot-frankrijk-page .spot-hero-photo img { object-position: center calc(15% - 50px); }
+  .spot-editie-10-page .spot-hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: center bottom;
+  }
   .spot-hero-photo::before { background: linear-gradient(to bottom, var(--green) 0%, transparent 50%); }
   .spot-hero-text { padding: 1.5rem 1.25rem; }
 }
