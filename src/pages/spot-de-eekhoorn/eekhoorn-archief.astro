@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import reizen from '../../data/wall-of-fame.json';
+import videos from '../../data/aftermovies.js';
+---
+
+<Base title="Eekhoorn Archief – Spot de Eekhoorn" description="Alle winnaars en afvallers van afgelopen Spot de Eekhoorn reizen." brand="spot" heroTitle="Eekhoorn Archief" heroSub="Ontdek welke kandidaten je voor gingen." heroPhoto="/img/spotdeeekhoorn/groepsfoto-sneeuw-3.jpg">
+  <section class="fame-recent">
+    <h2>Afgelopen reizen</h2>
+    {
+      reizen.map((r, index) => {
+        const video = r.aftermovie && videos[r.aftermovie];
+        const fallback = index === 0
+          ? '/img/spotdeeekhoorn/groepsfoto-sde-5.jpg'
+          : '/img/spotdeeekhoorn/20240809-123742.jpg';
+        return (
+          <article class:list={['fame-trip', index % 2 === 1 && 'fame-trip-reverse', index === 0 && 'fame-trip-edition-8', index === 1 && 'fame-trip-edition-2', index === 3 && 'fame-trip-edition-5', index === 6 && 'fame-trip-edition-7']}>
+            <img src={r.fotos[0] || fallback} alt={`Groepsfoto ${r.datum}`} loading="lazy" />
+            <div class="fame-trip-copy">
+              <ul>
+                <li class="fame-date">{r.datum}</li>
+                {r.regels.map((l) => (
+                  <li class:list={[
+                    l.startsWith('- ') ? 'fame-detail' : 'fame-label',
+                    /^\d+e afvaller:/.test(l) && 'fame-eliminated'
+                  ]}>{l}</li>
+                ))}
+              </ul>
+              {video && <a class="button fame-aftermovie" href={video}>Aftermovie <b aria-hidden="true">→</b></a>}
+            </div>
+          </article>
+        );
+      })
+    }
+  </section>
+
+  {reizen[1]?.verhalen?.length > 0 && (
+    <section class="sp-stories archive-stories">
+      {reizen[1].verhalen.map((v) => (
+        <a class="sp-story" href={v.href}>
+          <img src={v.naam === 'Joppe' ? '/img/spotdeeekhoorn/joppe-reisverhaal.jpg' : '/img/spotdeeekhoorn/nuria.jpg'} alt={`${v.naam} tijdens het eekhoornavontuur`} loading="lazy" />
+          <div>
+            <h3>Reisverhaal van {v.naam}</h3>
+            {v.naam === 'Nuria' ? (
+              <p>Verliezend finalist Editie 2</p>
+            ) : (
+              <p>3e afvaller Editie 1<br />Spelleider Edities 5 en 7</p>
+            )}
+            <span>Lees {v.naam === 'Joppe' ? 'zijn' : 'haar'} verhaal <b aria-hidden="true">→</b></span>
+          </div>
+        </a>
+      ))}
+    </section>
+  )}
+
+  <a class="fame-agenda" href="/spot-de-eekhoorn/reis-agenda/">Bekijk de reisagenda <b aria-hidden="true">→</b></a>
+</Base>

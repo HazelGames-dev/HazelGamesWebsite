@@ -1,34 +1,28 @@
 [
  {
-  "datum": "16-21 oktober 2026",
+  "datum": "16-21 oktober 2026 in Duitsland - Editie 8",
   "regels": [
-   "Mol: Eva",
-   "Winnend finalist: Jaap",
-   "- 29/30 vragen goed",
-   "- 101 seconden",
-   "Verliezend finalist: Rozemarijn",
-   "- 28/30 vragen goed",
-   "- 115 seconden",
+   "Eekhoorn: Eva",
+   "Winnend finalist: Jaap (29/30 vragen goed in 101 seconden)",
+   "Verliezend finalist: Rozemarijn (28/30 vragen goed in 115 seconden)",
    "5e afvaller: Marc (afvallerswinnaar!)",
    "4e afvaller: Casper",
    "3e afvaller: Chantal",
    "2e afvaller: Mathieu",
    "1e afvaller: Julio"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/spotdeeekhoorn/editie-8.jpg"
+  ],
   "aftermovie": "Aftermovie 2608.mp4",
   "verhalen": []
  },
  {
-  "datum": "2 - 7 augustus 2026",
+  "datum": "2-7 augustus 2026 in Duitsland - Editie 7",
   "regels": [
    "Eekhoorn: Marith",
-   "Winnend finalist: Tessa",
-   "- 27/30 vragen goed",
-   "- 131 seconden",
-   "Verliezend finalist: Luna",
-   "- 24/30 vragen goed",
-   "- 151 seconden",
+   "Winnend finalist: Tessa (27/30 vragen goed in 131 seconden)",
+   "Verliezend finalist: Luna (24/30 vragen goed in 151 seconden)",
    "6e afvaller: Anouk",
    "5e afvaller: Emma",
    "4e afvaller: Simone",
@@ -36,8 +30,10 @@
    "2e afvaller: Vincent",
    "1e afvaller: Tjerk (afvallerswinnaar)"
   ],
-  "fotos": [],
-  "aftermovie": "aftermovie 2607.mp4",
+  "fotos": [
+   "/img/spotdeeekhoorn/reisagenda-hajraa-editie-7.jpg"
+  ],
+  "aftermovie": "Aftermovie Editie 7.mp4",
   "verhalen": [
    {
     "href": "/spot-de-eekhoorn/reisverhaal/joppe/",
@@ -50,15 +46,11 @@
   ]
  },
  {
-  "datum": "16 - 18 januari 2026",
+  "datum": "16-18 januari 2026 in Nederland - Editie 6",
   "regels": [
-   "Mol: Jasper",
-   "Winnend finalist: Jessica",
-   "- 23/30 vragen goed",
-   "- 137 seconden",
-   "Verliezend finalist: Marjolein",
-   "- 8/30 vragen goed",
-   "- 89 seconden",
+   "Eekhoorn: Jasper",
+   "Winnend finalist: Jessica (23/30 vragen goed in 137 seconden)",
+   "Verliezend finalist: Marjolein (8/30 vragen goed in 89 seconden)",
    "7e afvaller: Veerle (afvallerswinnaar!)",
    "6e afvaller: Robert",
    "5e afvaller: Niels",
@@ -67,20 +59,18 @@
    "2e afvaller: Femke",
    "1e afvaller: Sanne"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/spotdeeekhoorn/reisagenda-groepsfoto-editie-6.jpg"
+  ],
   "aftermovie": null,
   "verhalen": []
  },
  {
-  "datum": "6 - 11 augustus 2025",
+  "datum": "6-11 augustus 2025 in Frankrijk - Editie 5",
   "regels": [
-   "Mol: Marvin",
-   "Winnend finalist: Mart",
-   "- 30/30 vragen goed",
-   "- 106 seconden",
-   "Verliezend finalist: Iefke",
-   "- 28/30 vragen goed",
-   "- 108 seconden",
+   "Eekhoorn: Marvin",
+   "Winnend finalist: Mart (30/30 vragen goed in 106 seconden)",
+   "Verliezend finalist: Iefke (28/30 vragen goed in 108 seconden)",
    "6e afvaller: Iris (afvallerswinnaar!)",
    "5e afvaller: Annika",
    "4e afvaller: Marit",
@@ -91,35 +81,31 @@
   "fotos": [
    "/img/spotdeeekhoorn/groepsfoto-sde-5.jpg"
   ],
-  "aftermovie": "Aftermovie SDE 5.mp4",
+  "aftermovie": "Aftermovie Editie 5.mp4",
   "verhalen": []
  },
  {
-  "datum": "28 - 30 maart 2025",
+  "datum": "28-30 maart 2025 in Nederland - Editie 4",
   "regels": [
-   "Mol: Loïs",
-   "Winnend finalist: Sanne",
-   "- 17/20 vragen goed",
-   "- 83 seconden",
-   "Verliezend finalist: Luuk",
-   "- 13/20 vragen goed",
-   "- 64 seconden",
-   "Verliezend finalist: Eva",
-   "- 8/20 vragen goed",
-   "- 64 seconden",
+   "Eekhoorn: Loïs",
+   "Winnend finalist: Sanne (17/20 vragen goed in 83 seconden)",
+   "Verliezend finalist: Luuk (13/20 vragen goed in 64 seconden)",
+   "Verliezend finalist: Eva (8/20 vragen goed in 64 seconden)",
    "4e afvaller: Bouwe",
    "3e afvaller: Julio",
    "2e afvaller: Martijn",
    "1e afvaller: David (afvallerswinnaar!)"
   ],
-  "fotos": [],
+  "fotos": [
+   "/img/spotdeeekhoorn/reisagenda-banner-editie-4.jpg"
+  ],
   "aftermovie": null,
   "verhalen": []
  },
  {
-  "datum": "3 - 8 januari 2025",
+  "datum": "3-8 januari 2025 in Duitsland en Frankrijk - Editie 3",
   "regels": [
-   "Mol: Roef",
+   "Eekhoorn: Roef",
    "Winnend finalist: Tirza",
    "Verliezend finalist: Demi",
    "4e afvaller: Nathalie",
@@ -131,13 +117,13 @@
    "/img/spotdeeekhoorn/img-20250103-wa0000.jpg",
    "/img/spotdeeekhoorn/img-20240804-wa0010.jpg"
   ],
-  "aftermovie": "Aftermovie SDE 3.mp4",
+  "aftermovie": "Aftermovie Editie 3.mp4",
   "verhalen": []
  },
  {
-  "datum": "4 - 10 augustus 2024",
+  "datum": "4-10 augustus 2024 in Frankrijk - Editie 2",
   "regels": [
-   "Mol: Sophie",
+   "Eekhoorn: Sophie",
    "Winnend finalist: Dagmar",
    "Verliezend finalist: Nuria",
    "7e afvaller: Leah",
@@ -146,16 +132,18 @@
    "4e afvaller: Joep",
    "3e afvaller: Ilja",
    "2e afvaller: Tim",
-   "1e afvaller: Timo"
+   "1e afvaller: Timo (afvallerswinnaar!)"
   ],
-  "fotos": [],
-  "aftermovie": "1. Aftermovie.mp4",
+  "fotos": [
+   "/img/spotdeeekhoorn/dag-banner.jpg"
+  ],
+  "aftermovie": "Aftermovie Editie 2.mp4",
   "verhalen": []
  },
  {
-  "datum": "8 - 12 augustus 2023",
+  "datum": "8-12 augustus 2023 in Frankrijk - Editie 1",
   "regels": [
-   "Mol: Bram",
+   "Eekhoorn: Bram",
    "Winnend finalist: Aileen",
    "Verliezend finalist: Luca",
    "5e afvaller: Lauren",
@@ -167,7 +155,7 @@
   "fotos": [
    "/img/spotdeeekhoorn/groepsfoto-1.png"
   ],
-  "aftermovie": "Aftermovie 2023.mp4",
+  "aftermovie": "Aftermovie Editie 1.mp4",
   "verhalen": []
  }
 ]
