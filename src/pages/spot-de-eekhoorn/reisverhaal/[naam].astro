@@ -11,24 +11,35 @@ export function getStaticPaths() {
 const { naam } = Astro.params;
 const { titel } = Astro.props;
 const blocks = verhalen[naam];
+const joppeStoryCards = [
+  'Een grote fan van het programma',
+  'Van helper naar spelleider',
+  'Het avontuur begint onderweg',
+  'De spanning van het spel',
+  'Vertrouwen of verdenken?',
+  'Samenwerken in chaos',
+  'Een bondje met een prijs',
+].map((title, index) => ({
+  title,
+  text: verhalen.joppe.filter((block, blockIndex) => block.t === 'p' && blockIndex > 4)[index].v,
+}));
 const person = naam === 'joppe'
   ? {
       quote: 'Ik was super fanatiek',
       role: 'Kandidaat Editie 1 - Reisleider Edities 5 en 7',
       author: 'Geschreven door Jaleesa van der Velden',
-      hero: '/img/spotdeeekhoorn/whatsapp-image-2026-08-21-at-10.10.56.jpg',
+      hero: '/img/spotdeeekhoorn/20230810-104418.jpg',
       images: [
-        '/img/spotdeeekhoorn/20230810-104418.jpg',
+        '/img/spotdeeekhoorn/whatsapp-image-2026-08-21-at-10.10.56.jpg',
         '/img/spotdeeekhoorn/whatsapp-image-2026-08-21-at-10.13.30-3.jpg',
         '/img/spotdeeekhoorn/test.png',
         '/img/spotdeeekhoorn/puzzelen.png',
+        '/img/spotdeeekhoorn/groepsfoto-1.png',
+        '/img/spotdeeekhoorn/finale-avond.jpg',
+        '/img/spotdeeekhoorn/executie-joppe.jpg',
+        '/img/spotdeeekhoorn/test-joppe.png',
       ],
-      cards: [
-        { title: 'Van kandidaat naar reisleider', text: 'Joppe begeleidde al eerder reizen en mocht nu ook de speluitleg geven. Hij zet zich nog altijd volledig in de ideeën van Debbie, maar staat zelf net zo graag in het spelcentrum.' },
-        { title: 'Het avontuur begint onderweg', text: 'De kandidaten weten niet wat hen op de reis te wachten staat. Zij weten alleen het land en vertrekken samen met onbekenden. Vanaf het moment dat de groep vertrekt, kan het spel al beginnen.' },
-        { title: 'Vertrouwen of verdenken?', text: 'Joppe zag al vanaf minuut één hoe fanatiek iedereen het spel speelde. Bij elke opdracht moest hij inschatten wie hem wel en niet kon vertrouwen.' },
-        { title: 'Een bondje met een prijs', text: 'Samenwerken is essentieel. Joppe overleefde de eerste test en executie, maar vloog later alsnog uit door een goed overleg met zijn bondje.' },
-      ],
+      cards: joppeStoryCards,
       other: 'Lees het reisverhaal van Nuria',
       otherHref: '/spot-de-eekhoorn/reisverhaal/nuria/',
     }
@@ -38,11 +49,11 @@ const person = naam === 'joppe'
       author: 'Geschreven door Jaleesa van der Velden',
       hero: '/img/spotdeeekhoorn/20240809-123742.jpg',
       images: [
-        '/img/spotdeeekhoorn/20240730-184900.jpg',
+        '/img/spotdeeekhoorn/img-20240806-wa0037.jpg',
         '/img/spotdeeekhoorn/20240806-114607.jpg',
         '/img/spotdeeekhoorn/20240805-213403.jpg',
         '/img/spotdeeekhoorn/20240806-105610.jpg',
-        '/img/spotdeeekhoorn/img-20240806-wa0037.jpg',
+        '/img/spotdeeekhoorn/20240730-184900.jpg',
         '/img/spotdeeekhoorn/aan-tafel.jpg',
       ],
       cards: [
@@ -59,7 +70,7 @@ const person = naam === 'joppe'
 ---
 
 <Base title={`${titel} – Spot de Eekhoorn`} brand="spot" cta={false}>
-  <section class="story-hero">
+  <section class="story-hero story-hero-enhanced">
     <div class="story-hero-copy">
       <h1 class="brush">
         <span>Reisverhaal van <b>{naam === 'joppe' ? 'Joppe' : 'Nuria'}</b></span>
@@ -73,8 +84,10 @@ const person = naam === 'joppe'
 
   <section class="story-cards">
     {person.cards.map((card, index) => (
-      <article class:list={['story-card', { 'story-card-reverse': index % 2 === 1 }]}>
-        <img src={person.images[index]} alt="" loading="lazy" />
+      <article class:list={['story-card', { 'story-card-reverse': index % 2 === 1, 'story-card-joppe': naam === 'joppe' }]}>
+        <div class="story-card-media">
+          <img src={person.images[(naam === 'joppe' ? [0, 1, 4, 5, 7, 3, 6][index] : index) % person.images.length]} alt="" loading="lazy" />
+        </div>
         <div>
           <h2>{card.title}</h2>
           <p>{card.text}</p>
