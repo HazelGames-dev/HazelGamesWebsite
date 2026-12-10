@@ -42,12 +42,16 @@ const person = naam === 'joppe'
         '/img/spotdeeekhoorn/20240806-114607.jpg',
         '/img/spotdeeekhoorn/20240805-213403.jpg',
         '/img/spotdeeekhoorn/20240806-105610.jpg',
+        '/img/spotdeeekhoorn/img-20240806-wa0037.jpg',
+        '/img/spotdeeekhoorn/aan-tafel.jpg',
       ],
       cards: [
-        { title: 'Van kandidaat naar reisgenoot', text: 'Nuria maakte het avontuur mee met een open hart. Hoe verder ze kwam, hoe meer ze zichzelf verdacht maakte en hoe groter de tunnelvisie werd.' },
-        { title: 'Het avontuur begint onderweg', text: 'Vanaf het begin is iedereen bezig met wie aan het mollen is. Alle kandidaten letten bewust op kleding, woorden en gedrag van de rest.' },
-        { title: 'Vertrouwen of verdenken?', text: 'Ook haar eigen bondje zag haar als verdachte. Toch was Nuria ervan overtuigd dat ze alleen wilde winnen door goed op te letten en eerlijk te blijven.' },
-        { title: 'Een bondje met een prijs', text: 'Voor Nuria was de leukste herinnering juist de mix van spanning, samenwerken en de momenten waarop de groep samen even moest ontspannen.' },
+        { title: 'Met een open hart het spel in', text: 'Nuria’s bondje liep langs haar. ‘Ik vertrouw je nooit meer.’ Ze zat in de finale en iedereen zat op haar. Zelfs haar voormalig bondje. Helaas zat ze zelf niet op de goede mol. Hoe is ze in hemelsnaam zover gekomen?' },
+        { title: 'Tunnelvisie ligt op de loer', text: '‘Ik loop gewoon met mijn hart open dat spel te spelen. Maar ik denk ook dat als je eenmaal een tunnelvisie hebt, alles er verdacht kan uitzien. We zaten er met de hele groep helemaal in. Hoe verder ik kwam, hoe meer verdacht ik mezelf wilde maken. Maar het gebeurde ook gewoon vanzelf.’' },
+        { title: 'Te fanatiek in de opdracht', text: 'Hoe Nuria ook haar best deed, ze werd toch als verdacht gezien. ‘Ik weet nog dat er een er een spel was aan zee. We moesten door middel van attributen zoveel mogelijk water in een emmer verzamelen. Er was een pijp, die het meeste water kon oppakken. Dus ik greep dat destijds gewoon, want dan heeft de mol deze niet.’ Maar haar blauwe plekken op haar voetzolen konden de andere niet overtuigen dat ze onschuldig was. Ze was net iets te fanatiek in hun ogen.' },
+        { title: 'De afvallers blijven betrokken', text: 'Ook de afvallers zaten allemaal massaal op Nuria. ‘De afvallers zitten eigenlijk een soort van Wie is de Mol te kijken. Wij mogen niets zeggen over het spel tegen hen en hun niet tegen ons. Maar ze mogen wel met elkaar erover praten.’ De afvallers van Spot de Eekhoorn hebben hun eigen spel en blijven zo betrokken bij de vakantie. ‘Als eerste afvallen dat is moeilijk, maar overblijven ook. Want jij zit te studeren en de afvallers zitten gewoon gezellig met z’n allen een biertje te drinken. En je bent ook wel moe inderdaad, want het is intens. We hebben bewust een aantal momenten uitgekozen waarbij het even niet over het spel mocht gaan en we echt met elkaar konden relaxen.’' },
+        { title: 'Alles zien en onthouden', text: 'Dat het zo serieus zou worden had Nuria nooit verwacht voordat ze aan dit nieuwe avontuur begon. ‘Je moet echt heel goed opletten. Wat gebeurt er om je heen? Wie zegt wat? Ik had een groepsapp met mezelf. Om alles snel te kunnen typen. Het eerste wat ik deed voordat we ’s ochtends vertrokken was: welke kleren heeft iedereen aan? Welke kleur shirt? Welke kleur broek? Het is echt voor het echie hoor.’' },
+        { title: 'Vergeet niet om je heen te kijken', text: 'Voor nieuwe deelnemers heeft ze misschien ook nog wel een paar tips. ‘Het gaat uiteindelijk niet om de uitslag. Het gaat om de mensen die je ontmoet. Wij zien elkaar nog regelmatig. En uiteindelijk denk ik dat de dingen die fout gaan, nog leuker zijn dan de dingen die goed gaan. Ik laat mezelf bijvoorbeeld echt meeslepen, dat heb ik over mezelf geleerd. Geef me één minuut en ik zit helemaal in de opdracht. Dus… Vergeet niet soms even stil te staan en om je heen te kijken.’' },
       ],
       other: 'Lees het reisverhaal van Joppe',
       otherHref: '/spot-de-eekhoorn/reisverhaal/joppe/',
@@ -57,8 +61,9 @@ const person = naam === 'joppe'
 <Base title={`${titel} – Spot de Eekhoorn`} brand="spot" cta={false}>
   <section class="story-hero">
     <div class="story-hero-copy">
-      <p>Reisverhaal</p>
-      <h1>van {naam === 'joppe' ? 'Joppe' : 'Nuria'}</h1>
+      <h1 class="brush">
+        <span>Reisverhaal van <b>{naam === 'joppe' ? 'Joppe' : 'Nuria'}</b></span>
+      </h1>
       <blockquote>“{person.quote}”</blockquote>
       <span>{person.role}</span>
       <small>{person.author}</small>
@@ -79,7 +84,7 @@ const person = naam === 'joppe'
   </section>
 
   <section class="story-actions">
-    <a class="button" href="/spot-de-eekhoorn/reis-agenda/">Bekijk de reisagenda <b aria-hidden="true">→</b></a>
-    <a class="button" href={person.otherHref}>Lees het reisverhaal van {naam === 'joppe' ? 'Nuria' : 'Joppe'} <b aria-hidden="true">→</b></a>
+    <a class="button" href="/spot-de-eekhoorn/reis-agenda/" target="_self">Bekijk de reisagenda <b aria-hidden="true">→</b></a>
+    <a class="button" href={person.otherHref} target="_self">Lees het reisverhaal van {naam === 'joppe' ? 'Nuria' : 'Joppe'} <b aria-hidden="true">→</b></a>
   </section>
 </Base>
