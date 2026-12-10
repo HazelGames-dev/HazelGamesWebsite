@@ -86,14 +86,14 @@ export const byNaam = (n) => (n === 'Roadtrip Speurtocht' ? roadtrip : activitei
 
 export const spellen = [
   { id: 'pubgames', naam: 'Pubgames', min: 10, max: 30, duur: '2 uur', prijs: '€24,50 p.p.', foto: '/img/spellen/pubgames.jpg',
-    tekst: 'De setting van een Pubgquiz met de gezelligheid van een spelletje. In teams strijden jullie om de punten in verrassende en interactieve spellen.', score: [1, 2, 3], href: '/hazel-games/activiteiten/#pubgames' },
+    tekst: 'De setting van een Pubgquiz met de gezelligheid van een spelletje. In teams strijden jullie om de punten in verrassende en interactieve spellen.', score: [1, 2, 3], href: '/docs/brochure-pubgames.pdf' },
   { id: 'kolonisten', naam: 'Kolonisten', min: 10, max: 25, duur: '1,5 uur', prijs: '€24,50 p.p.', foto: '/img/spellen/kolonisten.jpg',
     tekst: 'Welkom in de wereld van Catan. Op een grasveld in de buurt spelen we diverse originele spellen in thema. Kennis van het bordspel is niet nodig.', score: [3, 3, 5], href: '/docs/brochure-kolonisten.pdf' },
   { id: 'herres-op-de-hei', naam: 'Herres op de Hei', min: 10, max: 30, duur: '1,5 uur', prijs: '€24,50 p.p.', foto: '/img/spellen/herres-op-de-hei.jpg',
-    tekst: 'Een unieke boerderij ervaring met een flinke dosis humor. In teams gaan we schapen vangen, kippen voeren, schuren bouwen en nog veel meer!', score: [2, 1, 4], href: '/hazel-games/activiteiten/herres-op-de-hei/' },
+    tekst: 'Een unieke boerderij ervaring met een flinke dosis humor. In teams gaan we schapen vangen, kippen voeren, schuren bouwen en nog veel meer!', score: [2, 1, 4], href: '/docs/brochure-herres-op-de-hei.pdf' },
   { rain: true },
   { id: 'moordspel', naam: 'Moordspel', min: 10, max: 50, duur: '1,5 uur', prijs: '€24,50 p.p.', foto: '/img/spellen/moordspel.jpg',
-    tekst: 'Er is een moord gepleegd! Elk team krijgt een plattegrond, puzzels en een portofoon. Welk team lost de moord het beste op? Speelbaar in een stad of dorp naar keuze.', score: [2, 3, 4], href: '/hazel-games/activiteiten/moordspel/' },
+    tekst: 'Er is een moord gepleegd! Elk team krijgt een plattegrond, puzzels en een portofoon. Welk team lost de moord het beste op? Speelbaar in een stad of dorp naar keuze.', score: [2, 3, 4], href: '/docs/brochure-moordspel.pdf' },
   { id: 'token-to-travel', naam: 'Token to Travel', min: 10, max: 25, duur: '1,5 uur', prijs: '€24,50 p.p.', foto: '/img/spellen/token-to-travel.jpg',
     tekst: 'Een wereldreis vol teamspellen geïnspireerd op het bordspel Ticket to Ride. Te spelen op een grasveld in de buurt. Kennis van het bordspel is niet nodig.', score: [4, 4, 5], href: '/docs/brochure-token-to-travel.pdf' },
   { id: 'funbox-battle', naam: 'FunBox Battle', min: 30, max: 100, duur: '1,5 uur', prijs: '€21,50 p.p.', foto: '/img/spellen/funbox-battle.jpg',

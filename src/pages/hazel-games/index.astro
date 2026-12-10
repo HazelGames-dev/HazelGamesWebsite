@@ -46,7 +46,14 @@ const lbl = ['Actief', 'Tactisch', 'Samenwerken'];
             <span class="time"><b aria-hidden="true">◷</b> {s.duur}</span>
             <span class="price">{s.prijs}</span>
           </p>
-          <a class="button ghost" href={s.href}>Bekijk brochure</a>
+          <a
+            class="button ghost"
+            href={s.href}
+            target={s.id === 'funbox-battle' ? '_self' : '_blank'}
+            rel={s.id === 'funbox-battle' ? undefined : 'noopener noreferrer'}
+          >
+            {s.id === 'funbox-battle' ? 'Neem contact op voor de mogelijkheden' : 'Bekijk brochure'}
+          </a>
         </div>
         <div class="scores">
           {s.score.map((n, i) => (
