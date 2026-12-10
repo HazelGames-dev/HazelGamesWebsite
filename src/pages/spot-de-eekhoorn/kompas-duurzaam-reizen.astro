@@ -2,15 +2,15 @@
 import Base from '../../layouts/Base.astro';
 const p = '/img/spotdeeekhoorn/';
 const secties = [
-  ['Vervoer', 'auto-spellen-1.png', '🚗', 'We rijden graag met de groepsauto. De CO2-uitstoot van autoritten compenseren we via Trees for All.'],
-  ['Verblijf', '20220320-162855.jpg', '⌂', 'We kiezen voor kleinschalige accommodaties van lokale eigenaars. Zo ondersteunen we de lokale economie.'],
-  ['Spellen en reizen', 'puzzelen-1.png', '♟', 'We gebruiken materialen met respect voor natuur en cultuur en maken waar mogelijk spelmateriaal van gerecycled materiaal.'],
-  ['Eten & drinken', 'finale-diner.jpg', '♨', 'We eten allemaal lekker vegetarisch. In plaats daarvan koken we één maaltijd voor de hele groep.'],
-  ['Huisregels', 'kanovaren-1.png', '♻', 'Samen scheiden we afval, gebruiken we zo min mogelijk plastic en hebben we respect voor natuur en cultuur.'],
+  ['Vervoer', 'auto-spellen-1.png', '✈', 'Wij vliegen maximaal voor 1 reis per jaar.'],
+  ['Verblijf', '20220320-162855.jpg', '⌂', 'We verblijven uitsluitend in kleinschalige accommodaties.'],
+  ['Spelmaterialen', 'puzzelen-1.png', '♟', 'We hergebruiken onze spelmaterialen zoveel mogelijk.'],
+  ['Eten & drinken', 'finale-diner.jpg', '♨', 'Alle avondmaaltijden zijn volledig vegetarisch.'],
+  ['Huisregels', 'kanovaren-1.png', '♻', 'Ook onze deelnemers dragen hun steentje bij.'],
 ];
 ---
 
-<Base title="Kompas Duurzaam Reizen – Spot de Eekhoorn" brand="spot" heroTitle="Kompas Duurzaam Reizen" heroSub="Ik probeer onze reizen zo duurzaam mogelijk te organiseren. Dankzij het Kompas Duurzaam Reizen van de VvKR houden we ook bewust rekening met iedereen en onze omgeving." heroPhoto="/img/spotdeeekhoorn/20240727-120016.jpg">
+<Base title="Kompas Duurzaam Reizen – Spot de Eekhoorn" brand="spot" heroTitle="Kompas Duurzaam Reizen" heroSub="Een richtlijn voor de leden van VvKR." heroPhoto="/img/spotdeeekhoorn/strand.jpeg">
   <section class="sustain-cards">
     {secties.map(([title, photo, icon, text]) => (
       <article class:list={['sustain-card', { 'sustain-card-reverse': title === 'Verblijf' || title === 'Eten & drinken' }]}>
