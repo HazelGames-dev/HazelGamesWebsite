@@ -28,12 +28,12 @@ const menu = [
   { label: 'Contact', href: '/hazel-games/contact/' },
 ];
 const docsHazel = [
-  ['Algemene voorwaarden', '/docs/algemene-voorwaarden.pdf'],
-  ['Privacyverklaring', '/docs/privacyverklaring-ardilla-woods.pdf'],
+  ['Algemene voorwaarden', '/docs/algemene-voorwaarden-hazel-games-2022.pdf'],
+  ['Privacyverklaring', '/docs/privacyverklaring-hazel-games.pdf'],
 ];
 const docsSpot = [
-  ['Algemene voorwaarden', '/docs/algemene-voorwaarden-oktober-2024.pdf'],
-  ['Privacyverklaring', '/docs/privacyverklaring-spot-de-eekhoorn.pdf'],
+  ['Algemene voorwaarden', '/docs/algemene-voorwaarden-spot-de-eekhoorn-2024.pdf'],
+  ['Privacyverklaring', '/docs/privacyverklaring-spot-de-eekhoorn-2024.pdf'],
   ['Garantieregeling', 'https://sto-garant.nl/'],
   ['Huisregels', '/docs/spot-de-eekhoorn-huisregels.pdf'],
 ];
@@ -114,11 +114,11 @@ const socials = [
       <div class="footer-legal">
         <div class="footer-legal-row">
           <strong>Hazel Games</strong>
-          {docsHazel.map(([label, href]) => <a href={href}>{label}</a>)}
+          {docsHazel.map(([label, href]) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
         </div>
         <div class="footer-legal-row">
           <strong>Spot de Eekhoorn</strong>
-          {docsSpot.map(([label, href]) => <a href={href}>{label}</a>)}
+          {docsSpot.map(([label, href]) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
         </div>
       </div>
       <p class="copy">© {new Date().getFullYear()} Hazel Games. Alle rechten voorbehouden.</p>
